@@ -1,0 +1,7 @@
+import { callable } from "@decky/api";
+import { Game, Settings } from "./types";
+
+export const getSettings = callable<[], Settings>("get_settings");
+export const setSettings = callable<[patch: Partial<Settings>], Settings>("set_settings");
+export const getGames = callable<[], Game[]>("get_games");
+export const getArt = callable<[url: string], string | null>("get_art");

@@ -1,0 +1,23 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile && pnpm build
+      - name: Package
+        run: |
+          mkdir -p "out/Steam Sync"
+          cp -r dist py_modules main.py plugin.json package.json LICENSE README.md "out/Steam Sync/"
+          (cd out && zip -r ../Steam-Sync.zip "Steam Sync")
+      - run: gh release create "$GITHUB_REF_NAME" Steam-Sync.zip --title "$GITHUB_REF_NAME" --notes "Steam Sync $GITHUB_REF_NAME: install from URL in Decky developer mode."
+        env: { GH_TOKEN: "${{ github.token }}" }

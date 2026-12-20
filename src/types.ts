@@ -1,0 +1,10 @@
+export type Game = {
+  key: string; store: string; title: string; exe: string; opts: string;
+  installed: boolean; art: string | null;
+};
+export type Entry = { title: string; id: string };
+export type Settings = {
+  enabled: Record<string, boolean>; prefix: string; ea: Entry[]; bnet: Entry[];
+  ubisoft: Entry[]; created: Record<string, number>; last_sync: number;
+  counts?: Record<string, number>; prefixes: string[]; umu: boolean; art_plugin: boolean;
+};

@@ -1,11 +1,11 @@
 {
-  "name": "Example Plugin",
-  "author": "John Doe",
-  "flags": ["debug", "_root"],
+  "name": "Steam Sync",
+  "author": "guilaorian",
+  "flags": [],
   "api_version": 1,
   "publish": {
-    "tags": ["template", "root"],
-    "description": "Decky example plugin.",
-    "image": "https://opengraph.githubassets.com/1/SteamDeckHomebrew/PluginLoader"
+    "tags": ["library", "heroic", "launchers"],
+    "description": "Puts every game you own but haven't installed into Steam, so picking it opens the right launcher.",
+    "image": "https://raw.githubusercontent.com/guilaorian/decky-steam-sync/main/assets/logo.png"
   }
 }
