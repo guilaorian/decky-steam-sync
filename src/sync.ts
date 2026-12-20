@@ -31,10 +31,15 @@ export async function syncNow(progress: (done: number, total: number) => void) {
   const created = { ...cfg.created };
   dropStale(games, created);
   let done = 0;
-  for (const g of games) {
-    await ensure(g, created);
-    progress(++done, games.length);
+  try {
+    for (const g of games) {
+      await ensure(g, created);
+      progress(++done, games.length);
+    }
+    await syncCollections(games, created, STORES);
+  } catch (e) {
+    await setSettings({ created }); // keep ids of shortcuts already made, or the next sync duplicates them
+    throw e;
   }
-  await syncCollections(games, created, STORES);
   return setSettings({ created, last_sync: Date.now(), counts: countBy(games) });
 }
