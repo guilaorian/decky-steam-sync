@@ -1,7 +1,9 @@
-import { heroicShortcuts, otherShortcuts } from "./api";
+import { getSettings, heroicShortcuts, otherShortcuts } from "./api";
 import { isApp, storeOf } from "./launcher";
 import { folderOf } from "./padNames";
 import { accountId, titleOf } from "./steam";
+
+const MADE: Record<string, string> = { "Battle.net": "battlenet", Ubisoft: "ubisoft", EA: "ea" };
 
 /** Every non-Steam shortcut's store: Heroic's runner, or where your own shortcut's game lives. */
 export async function shortcutKinds() {
@@ -17,5 +19,6 @@ export async function shortcutKinds() {
     if (f) folders[title] = f;
   }
   for (const [id, , t] of others) kinds[id] = storeOf(t);
+  for (const [key, id] of Object.entries((await getSettings()).created)) kinds[id] = MADE[key.split(":")[0]] ?? kinds[id];
   return { kinds, titles, folders };
 }
