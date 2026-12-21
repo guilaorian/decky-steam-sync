@@ -5,7 +5,7 @@ import { addShortcut, exists, loggedIn, removeShortcut, updateShortcut } from ".
 import { Game } from "./types";
 import { wanted } from "./wanted";
 
-const STORES = ["Epic", "GOG", "Amazon", "Ubisoft", "EA", "Battle.net"];
+export const STORES = ["Epic", "GOG", "Amazon", "Ubisoft", "EA", "Battle.net"];
 
 async function ensure(g: Game, created: Record<string, number>) {
   const id = created[g.key];
