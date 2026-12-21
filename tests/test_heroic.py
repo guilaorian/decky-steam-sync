@@ -14,11 +14,11 @@ class Heroic(unittest.TestCase):
         g = heroic_games.games(h, {"Epic": True})
         self.assertEqual([x["installed"] for x in g], [False, True])
         self.assertIn("runner=legendary", g[0]["opts"])
-        self.assertEqual(g[0]["exe"], "/usr/bin/heroic")
+        self.assertIn(" native ", g[0]["opts"])
 
     def test_flatpak_and_toggle(self):
         h = tempfile.mkdtemp()
         put(f"{h}/.var/app/com.heroicgameslauncher.hgl/config/heroic/store_cache/nile_library.json",
             [{"app_name": "n1", "title": "N"}])
         self.assertEqual(heroic_games.games(h, {"Amazon": False}), [])
-        self.assertEqual(heroic_games.games(h, {"Amazon": True})[0]["exe"], "/usr/bin/flatpak")
+        self.assertIn(" flatpak ", heroic_games.games(h, {"Amazon": True})[0]["opts"])

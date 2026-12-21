@@ -1,9 +1,11 @@
-"""The command that starts a Heroic game (native or Flatpak Heroic)."""
-from .heroic import FLATPAK
+"""The command that starts a Heroic game, through heroic-open.sh (native or Flatpak Heroic)."""
+import os
+
+import decky
+
+SCRIPT = os.path.join(decky.DECKY_PLUGIN_DIR, "py_modules", "steamsync", "heroic-open.sh")
 
 
 def launch(flatpak, runner, app):
     url = f"heroic://launch?appName={app}&runner={runner}"
-    if flatpak:
-        return "/usr/bin/flatpak", f'run {FLATPAK} --no-gui --no-sandbox "{url}"'
-    return "/usr/bin/heroic", f'--no-gui --no-sandbox "{url}"'
+    return "/bin/sh", f'"{SCRIPT}" {"flatpak" if flatpak else "native"} "{url}"'
