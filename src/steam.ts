@@ -1,4 +1,5 @@
 import { getArt } from "./api";
+import { fitCover } from "./fitCover";
 import { Game } from "./types";
 
 const w = window as any;
@@ -9,16 +10,17 @@ export const titleOf = (id: number): string | undefined => w.appStore.GetAppOver
 export const hasTitle = (t: string) =>
   w.appStore.allApps.some((a: any) => a.app_type === 1073741824 && a.display_name === t);
 
-async function art(id: number, url: string | null) {
-  const b64 = url && (await getArt(url));
-  if (b64) w.SteamClient.Apps.SetCustomArtworkForApp(id, b64, "jpg", 0);
+/** Set a cover from a store URL; `force` even when decky-steamgriddb handles art. */
+export async function setArt(id: number, url: string | null, force = false) {
+  const b64 = url && (await getArt(url, force));
+  if (b64) await w.SteamClient.Apps.SetCustomArtworkForApp(id, await fitCover(b64), "jpg", 0);
 }
 
 export async function addShortcut(g: Game): Promise<number> {
   const id = await w.SteamClient.Apps.AddShortcut(g.title, g.exe, "/usr/bin", g.opts);
   w.SteamClient.Apps.SetShortcutName(id, g.title);
   w.SteamClient.Apps.SetAppLaunchOptions(id, g.opts);
-  await art(id, g.art);
+  await setArt(id, g.art);
   return id;
 }
 
