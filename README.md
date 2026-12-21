@@ -10,7 +10,7 @@ Decky plugin that puts every game you own but haven't installed into Steam, so p
 2. Open Steam Sync, tick the Battle.net games you own and add EA games (needs `umu-run`). Each store's prefix is found by itself, even when each launcher has its own (as Faugus does); the prefix picker is only a fallback.
 3. Press Sync now; it also runs once a day when the plugin loads.
 
-Shortcuts land in per-store collections (Epic, GOG, Amazon, Ubisoft, EA, Battle.net) plus "Heroic" and "Heroic Installed". Only shortcuts the plugin made are ever changed or removed. Each one gets a cover, hero, logo, wide cover and icon from the Steam store page of the game with the same name (no account or key needed), or the store's own cover when Steam doesn't sell it. Ubisoft games are read from the client's cache when possible; add any missing one by hand.
+Shortcuts land in per-store collections (Epic, GOG, Amazon, Ubisoft, EA, Battle.net) plus "Heroic" and "Heroic Installed". Pressing Play on a Heroic game you haven't installed opens Heroic on that game's install dialog (Heroic runs with a local-only devtools port while it's open). Only shortcuts the plugin made are ever changed or removed. Each one gets a cover, hero, logo, wide cover and icon from the Steam store page of the game with the same name (no account or key needed), or the store's own cover when Steam doesn't sell it. Ubisoft games are read from the client's cache when possible; add any missing one by hand.
 
 Build: `pnpm install && pnpm build`. Test: `pnpm test`. Tag `vX.Y.Z` to publish a release.
 
