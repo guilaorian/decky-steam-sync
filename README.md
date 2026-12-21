@@ -24,7 +24,7 @@ Heroic shortcuts you made before (by hand or with another tool) are taken over i
 
 ## Store badges
 
-Covers in your library get a small corner badge: Steam, Epic, GOG or Amazon, a family icon for games lent to you through Steam Family, and a gamepad for full controller support or Steam Deck Verified (faded for partial support or Deck Playable). Steam Sync also keeps a **Family Shared** collection of those lent games. Turn it off with "Store badges on covers".
+Covers in your library get a small corner badge: Steam, Epic, GOG or Amazon, a family icon for games lent to you through Steam Family, and a gamepad for full controller support or Steam Deck Verified (faded for partial support or Deck Playable). Steam Sync also keeps a **Family Shared** collection of those lent games. For Epic, GOG and Amazon games the gamepad comes from the Steam store page of the game with the same name. Turn it off with "Store badges on covers".
 
 ## Best with these plugins
 
