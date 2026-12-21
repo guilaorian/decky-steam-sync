@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "py_modules"))
 sys.modules["decky"] = types.SimpleNamespace(DECKY_HOME="/nope", DECKY_PLUGIN_SETTINGS_DIR="/nope")
-from steamsync import heroic_games, prefix_games, ubisoft  # noqa: E402
+from steamsync import heroic_games, prefix_games, steampage, ubisoft  # noqa: E402
 
 
 def put(path, data):
@@ -17,6 +17,10 @@ def put(path, data):
 
 
 class Backend(unittest.TestCase):
+    def test_store_name_match(self):
+        self.assertEqual(steampage.base("Death Stranding Director's Cut"), steampage.base("DEATH STRANDING™"))
+        self.assertNotEqual(steampage.base("Doom"), steampage.base("Doom Eternal"))
+
     def test_heroic_native_and_installed(self):
         h = tempfile.mkdtemp()
         put(f"{h}/.config/heroic/store_cache/legendary_library.json",
