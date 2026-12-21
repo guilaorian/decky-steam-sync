@@ -1,6 +1,7 @@
-import { ButtonItem, PanelSection, PanelSectionRow } from "@decky/ui";
+import { ButtonItem, PanelSection, PanelSectionRow, ToggleField } from "@decky/ui";
 import { useEffect, useState } from "react";
 import { getSettings, setSettings } from "./api";
+import { refreshBadges } from "./badgeData";
 import { ListEditor } from "./ListEditor";
 import { PrefixPicker } from "./PrefixPicker";
 import { StoreToggles } from "./StoreToggles";
@@ -15,7 +16,7 @@ export function Panel() {
   if (!cfg) return null;
   const save = (p: Partial<Settings>) => setSettings(p).then((c) => setCfg({ ...cfg, ...c }));
   const run = () => syncNow((d, t) => setStatus(`${d}/${t}`))
-    .then((c) => { setCfg({ ...cfg, ...c }); setStatus("Done"); })
+    .then((c) => { setCfg({ ...cfg, ...c }); setStatus("Done"); refreshBadges(); })
     .catch((e) => setStatus(String(e.message ?? e)));
   const dry = () => previewSync()
     .then((r) => setStatus(`Dry run: add ${r.create.join(", ") || "nothing"}; remove ${r.remove.join(", ") || "nothing"}`))
@@ -27,6 +28,10 @@ export function Panel() {
         <PanelSectionRow><ButtonItem layout="below" onClick={run}>Sync now</ButtonItem></PanelSectionRow>
         <PanelSectionRow><ButtonItem layout="below" onClick={dry}>Dry run (no changes)</ButtonItem></PanelSectionRow>
         <PanelSectionRow>{status && status !== "Done" ? status : `Last sync: ${last}`}</PanelSectionRow>
+        <PanelSectionRow>
+          <ToggleField label="Store badges on covers" checked={cfg.badges !== false}
+            onChange={(badges) => save({ badges }).then(refreshBadges)} />
+        </PanelSectionRow>
         <StoreToggles cfg={cfg} onChange={(enabled) => save({ enabled })} />
       </PanelSection>
       <PanelSection title="Wine games">

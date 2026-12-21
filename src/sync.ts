@@ -1,22 +1,26 @@
-import { getGames, getSettings, setSettings } from "./api";
+import { getGames, getSettings, heroicShortcuts, setSettings } from "./api";
+import { wanted } from "./filter";
 import { syncCollections } from "./storeSets";
-import { addShortcut, exists, hasTitle, loggedIn, removeShortcut, updateShortcut } from "./steam";
+import { accountId, addShortcut, adoptShortcut, exists, hasTitle, loggedIn, removeShortcut, updateShortcut } from "./steam";
 import { Game } from "./types";
 
 const STORES = ["Epic", "GOG", "Amazon", "Ubisoft", "EA", "Battle.net"];
 
-async function ensure(g: Game, created: Record<string, number>) {
+/** Keep, adopt (an older Heroic shortcut with the same title) or create one shortcut. */
+async function ensure(g: Game, created: Record<string, number>, known: Record<string, number>) {
   const id = created[g.key];
   if (id && exists(id)) return updateShortcut(id, g);
   delete created[g.key];
+  const old = known[g.title];
+  if (old && exists(old) && !Object.values(created).includes(old)) return adoptShortcut((created[g.key] = old), g);
   if (g.installed && hasTitle(g.title)) return;
   created[g.key] = await addShortcut(g);
 }
 
 function dropStale(games: Game[], created: Record<string, number>) {
-  const wanted = new Set(games.map((g) => g.key));
+  const keep = new Set(games.map((g) => g.key));
   for (const k of Object.keys(created)) {
-    if (wanted.has(k)) continue;
+    if (keep.has(k)) continue;
     removeShortcut(created[k]);
     delete created[k];
   }
@@ -27,13 +31,14 @@ const countBy = (games: Game[]) =>
 
 export async function syncNow(progress: (done: number, total: number) => void) {
   if (!loggedIn()) throw new Error("Steam has no user logged in yet");
-  const [cfg, games] = await Promise.all([getSettings(), getGames()]);
-  const created = { ...cfg.created };
+  const [cfg, all, rows] = await Promise.all([getSettings(), getGames(), heroicShortcuts(accountId())]);
+  const games = wanted(all, cfg.skip ?? []), created = { ...cfg.created };
+  const known = Object.fromEntries(rows.map(([id, name]) => [name, id]));
   dropStale(games, created);
   let done = 0;
   try {
     for (const g of games) {
-      await ensure(g, created);
+      await ensure(g, created, known);
       progress(++done, games.length);
     }
     await syncCollections(games, created, STORES);
