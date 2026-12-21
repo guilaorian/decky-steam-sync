@@ -4,7 +4,7 @@ import os
 
 import decky
 
-from steamsync import adopt, art, controller, sgdb, steamart, heroic_games, prefix_games, prefixes, store
+from steamsync import adopt, others, art, controller, sgdb, steamart, heroic_games, prefix_games, prefixes, store
 from steamsync.wine import has_umu
 
 
@@ -29,6 +29,9 @@ class Plugin:
 
     async def heroic_shortcuts(self, account):
         return adopt.heroic_shortcuts(decky.DECKY_USER_HOME, account)
+
+    async def other_shortcuts(self, account):
+        return others.others(decky.DECKY_USER_HOME, account)
 
     async def controller_support(self, titles):
         return await asyncio.to_thread(controller.support, titles)

@@ -1,4 +1,4 @@
-"""Read Steam's binary shortcuts.vdf: {appid: (name, launch options)}."""
+"""Read Steam's binary shortcuts.vdf."""
 import struct
 
 
@@ -17,10 +17,14 @@ def _obj(d, i):
     return out, i + 1
 
 
-def shortcuts(path):
+def rows(path):
+    """Every shortcut as a dict of its fields; [] when the file is missing or unreadable."""
     try:
         root, _ = _obj(open(path, "rb").read(), 0)
     except (OSError, ValueError, IndexError):
-        return {}
-    rows = next(iter(root.values()), {}).values()
-    return {r.get("appid"): (r.get("AppName") or r.get("appname"), r.get("LaunchOptions", "")) for r in rows}
+        return []
+    return list(next(iter(root.values()), {}).values())
+
+
+def shortcuts(path):
+    return {r.get("appid"): (r.get("AppName") or r.get("appname"), r.get("LaunchOptions", "")) for r in rows(path)}

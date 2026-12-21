@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "py_modules"))
 sys.modules["decky"] = types.SimpleNamespace(DECKY_HOME="/nope", DECKY_PLUGIN_SETTINGS_DIR="/nope")
-from steamsync import heroic_games, prefix_games, steampage, ubisoft  # noqa: E402
+from steamsync import heroic_games, others, prefix_games, steampage, ubisoft  # noqa: E402
 
 
 def put(path, data):
@@ -17,6 +17,11 @@ def put(path, data):
 
 
 class Backend(unittest.TestCase):
+    def test_faugus_target(self):
+        f = {"me": "C:/EA Games/ME/Launcher.exe"}
+        self.assertEqual(others._target("/usr/bin/faugus-launcher", "--game me", f), f["me"])
+        self.assertEqual(others._target("/bin/kodi", "", f), "/bin/kodi")
+
     def test_store_name_match(self):
         self.assertEqual(steampage.base("Death Stranding Director's Cut"), steampage.base("DEATH STRANDING™"))
         self.assertNotEqual(steampage.base("Doom"), steampage.base("Doom Eternal"))

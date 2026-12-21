@@ -9,3 +9,4 @@ export const heroicShortcuts = callable<[account: number], [number, string, stri
 export const controllerSupport = callable<[titles: string[]], Record<string, string | null>>("controller_support");
 export const sgdbArt = callable<[title: string], Partial<Record<"grid" | "wide" | "hero" | "logo", string | null>>>("sgdb_art");
 export const steamArt = callable<[title: string], Partial<Record<"grid" | "wide" | "hero" | "logo" | "icon", string | null>> | null>("steam_art");
+export const otherShortcuts = callable<[account: number], [number, string, string, string[]][]>("other_shortcuts");

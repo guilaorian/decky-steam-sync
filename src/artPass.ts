@@ -8,7 +8,7 @@ const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
  *  Steam store page (plus SteamGridDB when a key is set), falling back to the store's own cover.
  *  Games whose art could not be fetched keep what they have and are retried on the next sync. */
 export async function artPass(games: Game[], created: Record<string, number>, done: string[], sgdb: boolean) {
-  const src = sgdb ? "full+sgdb" : "full", ok = new Set(done.filter((t) => t.startsWith(`${src}:`)));
+  const src = sgdb ? "full+sgdb" : "full", ok = new Set(done);
   for (const g of games) {
     const id = created[g.key], tag = `${src}:${g.key}`;
     if (!id || ok.has(tag)) continue;
