@@ -1,4 +1,4 @@
-import { FaGamepad } from "react-icons/fa";
+import { FaGamepad, FaUsers } from "react-icons/fa";
 import { SiAmazon, SiEpicgames, SiGogdotcom, SiSteam } from "react-icons/si";
 
 /** Turn a react-icons component into a plain SVG string for the DOM overlay. */
@@ -11,4 +11,5 @@ function svg(Icon: any, title: string) {
 export const ICONS: Record<string, string> = {
   steam: svg(SiSteam, "Steam"), legendary: svg(SiEpicgames, "Epic"), gog: svg(SiGogdotcom, "GOG"),
   nile: svg(SiAmazon, "Amazon"), pad: svg(FaGamepad, "Full controller support"),
+  family: svg(FaUsers, "Family shared"),
 };
