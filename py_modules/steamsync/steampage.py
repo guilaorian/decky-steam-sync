@@ -1,21 +1,11 @@
 """Find a game on the Steam store by name and read its controller support from its store page."""
 import json
-import re
 import urllib.parse
 
 from .net import get
+from .titles import base
 
 STORE = "https://store.steampowered.com"
-EDITION = re.compile(r"\b(director'?s cut|definitive edition|game of the year edition|goty edition|goty|"
-                     r"complete edition|deluxe edition|enhanced edition|enhanced|remastered|special edition|"
-                     r"ultimate edition|anniversary edition|standard edition|digital deluxe|edition)\b")
-
-
-def base(title):
-    """Same title normalisation as src/match.ts, so 'ABZU™' matches 'ABZÛ' style variants."""
-    t = (title or "").lower().replace("&", "and")
-    t = EDITION.sub("", re.sub(r"\(.*?\)", "", re.sub("[™®©]", "", t)))
-    return re.sub("[^a-z0-9]", "", t)
 
 
 def find(title):
@@ -32,3 +22,4 @@ def pad(appid):
     deck = json.loads(get(f"{STORE}/saleaction/ajaxgetdeckappcompatibilityreport?nAppID={appid}"))
     rating = ((deck or {}).get("results") or {}).get("resolved_category")
     return "full" if 28 in cats or rating == 3 else "partial" if 18 in cats or rating == 2 else None
+

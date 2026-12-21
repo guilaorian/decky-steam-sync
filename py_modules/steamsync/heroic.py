@@ -1,4 +1,4 @@
-"""Heroic (native or Flatpak): config dir, installed games, launch command."""
+"""Heroic (native or Flatpak): config dir and installed games."""
 import os
 
 from .jsonfile import read
@@ -24,9 +24,3 @@ def installed(cfg, runner):
         return {g.get("appName") for g in data.get("installed", [])}
     return {g.get("id") for g in read(f"{cfg}/nile_config/nile/installed.json", [])}
 
-
-def launch(flatpak, runner, app):
-    url = f"heroic://launch?appName={app}&runner={runner}"
-    if flatpak:
-        return "/usr/bin/flatpak", f'run {FLATPAK} --no-gui --no-sandbox "{url}"'
-    return "/usr/bin/heroic", f'--no-gui --no-sandbox "{url}"'
