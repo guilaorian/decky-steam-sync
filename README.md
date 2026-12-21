@@ -10,7 +10,7 @@ Decky plugin that puts every game you own but haven't installed into Steam, so p
 2. Open Steam Sync, pick your Wine prefix for Ubisoft, EA and Battle.net (needs `umu-run`), and add EA/Battle.net games by title and id.
 3. Press Sync now; it also runs once a day when the plugin loads.
 
-Shortcuts land in per-store collections (Epic, GOG, Amazon, Ubisoft, EA, Battle.net) plus "Heroic" and "Heroic Installed". Only shortcuts the plugin made are ever changed or removed; art is left to decky-steamgriddb when present. Ubisoft games are read from the client's cache when possible; add any missing one by hand.
+Shortcuts land in per-store collections (Epic, GOG, Amazon, Ubisoft, EA, Battle.net) plus "Heroic" and "Heroic Installed". Only shortcuts the plugin made are ever changed or removed. Each one gets a cover, hero, logo, wide cover and icon from the Steam store page of the game with the same name (no account or key needed), or the store's own cover when Steam doesn't sell it. Ubisoft games are read from the client's cache when possible; add any missing one by hand.
 
 Build: `pnpm install && pnpm build`. Test: `pnpm test`. Tag `vX.Y.Z` to publish a release.
 
@@ -30,7 +30,7 @@ Covers in your library get a small corner badge: Steam, Epic, GOG or Amazon, a f
 
 Install both from the Decky store:
 
-- **SteamGridDB**: swap any cover by hand. For automatic covers, heroes, logos and wide covers on every synced game, paste your own free SteamGridDB API key (steamgriddb.com > Preferences > API) into Steam Sync's "SteamGridDB API key" field.
+- **SteamGridDB**: swap any cover by hand. To use SteamGridDB's art over Steam's on every synced game, paste your own free SteamGridDB API key (steamgriddb.com > Preferences > API) into Steam Sync's "SteamGridDB API key" field.
 - **TabMaster**: make library tabs from Steam Sync's collections:
   - **Heroic**: filter *Collection* = `Heroic`.
   - **Installed** (real installs only): *Installed* = yes AND (*Collection* `Heroic` inverted OR *Collection* `Heroic Installed`). Steam marks every shortcut as installed; the `Heroic Installed` collection is how the tab tells real installs apart.

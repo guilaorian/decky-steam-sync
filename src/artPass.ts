@@ -1,16 +1,21 @@
-import { setSgdbArt } from "./sgdbArt";
+import { applyArt, fullArt } from "./fullArt";
 import { art } from "./steam";
 import { Game } from "./types";
 
-/** Give every managed shortcut artwork once per source (SteamGridDB when a key is set, else the store's
- *  cover); failed downloads are retried on the next sync. */
+const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Give every managed shortcut a cover, hero, logo, wide cover and icon once per source: the matching
+ *  Steam store page (plus SteamGridDB when a key is set), falling back to the store's own cover.
+ *  Games whose art could not be fetched keep what they have and are retried on the next sync. */
 export async function artPass(games: Game[], created: Record<string, number>, done: string[], sgdb: boolean) {
-  const ok = new Set(done), src = sgdb ? "sgdb" : "store";
+  const src = sgdb ? "full+sgdb" : "full", ok = new Set(done.filter((t) => t.startsWith(`${src}:`)));
   for (const g of games) {
     const id = created[g.key], tag = `${src}:${g.key}`;
-    if (!id || ok.has(tag) || (!sgdb && ok.has(g.key))) continue;
-    const set = (sgdb && (await setSgdbArt(id, g.title))) || (await art(id, g.art).catch(() => false));
-    if (set) ok.add(tag);
+    if (!id || ok.has(tag)) continue;
+    const a = await fullArt(g.title, sgdb);
+    if (a === null) continue;
+    if ((await applyArt(id, a)) || (await art(id, g.art).catch(() => false))) ok.add(tag);
+    await pause(300);
   }
   return [...ok];
 }
