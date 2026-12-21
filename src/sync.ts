@@ -1,5 +1,7 @@
-import { getGames, getSettings, heroicShortcuts, setSettings } from "./api";
+import { getGames, getSettings, heroicShortcuts, otherShortcuts, setSettings } from "./api";
 import { artPass } from "./artPass";
+import { syncApps } from "./appsSet";
+import { otherArt } from "./otherArt";
 import { syncFamily } from "./familySet";
 import { wanted } from "./filter";
 import { syncCollections } from "./storeSets";
@@ -46,6 +48,9 @@ export async function syncNow(progress: (done: number, total: number) => void) {
     await syncCollections(games, created, STORES);
     await syncFamily();
     arted = await artPass(games, created, arted, !!cfg.sgdb_key);
+    const others = await otherShortcuts(accountId());
+    await syncApps(others);
+    arted = await otherArt(others, arted, !!cfg.sgdb_key);
   } catch (e) {
     await setSettings({ created, arted }); // keep ids of shortcuts already made, or the next sync duplicates them
     throw e;

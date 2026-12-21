@@ -3,20 +3,20 @@ import { badgeInfo } from "./badgeInfo";
 import { ICONS } from "./icons";
 
 /** Bump when badge drawing changes, so badges from an older load are redrawn. */
-const V = "5";
+const V = "6";
 const ID = /(?:customimages\/(\d+)p|assets\/(\d+)\/)/;
 // No box behind the icons (it showed as a dark pill on bright covers): a shadow keeps them readable.
 const STYLE = "position:absolute;left:8px;bottom:8px;display:flex;gap:5px;z-index:20;pointer-events:none;" +
   "filter:drop-shadow(0 0 2px rgba(0,0,0,.9)) drop-shadow(0 1px 3px rgba(0,0,0,.7))";
 
 /** Put a small corner badge on one portrait cover, once. */
-function decorate(img: HTMLImageElement, opts: Record<number, string>, pads: Record<string, string | null>) {
+function decorate(img: HTMLImageElement, kinds: Record<number, string>, pads: Record<string, string | null>) {
   const m = ID.exec(img.src), box = img.parentElement;
   if (!m || !box || img.naturalWidth / img.naturalHeight > 0.8) return;
   const old = box.querySelector<HTMLElement>(".ss-badge");
   if (old?.dataset.v === V) return;
   old?.remove();
-  const info = badgeInfo(Number(m[1] ?? m[2]), opts, pads);
+  const info = badgeInfo(Number(m[1] ?? m[2]), kinds, pads);
   if (!info) return;
   const b = box.ownerDocument.createElement("div");
   b.className = "ss-badge"; b.dataset.v = V; b.style.cssText = STYLE;
@@ -30,11 +30,11 @@ function decorate(img: HTMLImageElement, opts: Record<number, string>, pads: Rec
 const g = window as any;
 
 /** Watch the library and badge covers as Steam draws them; returns a stop function. */
-export function startBadges(opts: Record<number, string>, pads: Record<string, string | null>) {
+export function startBadges(kinds: Record<number, string>, pads: Record<string, string | null>) {
   stopBadges();
   const doc = findSP()?.document;
   if (!doc) return;
-  const scan = () => doc.querySelectorAll("img").forEach((i) => i.complete ? decorate(i, opts, pads) : i.addEventListener("load", () => decorate(i, opts, pads), { once: true }));
+  const scan = () => doc.querySelectorAll("img").forEach((i) => i.complete ? decorate(i, kinds, pads) : i.addEventListener("load", () => decorate(i, kinds, pads), { once: true }));
   let t = 0;
   g.__ssBadges = new MutationObserver(() => { clearTimeout(t); t = window.setTimeout(scan, 250); });
   g.__ssBadges.observe(doc.body, { childList: true, subtree: true });
