@@ -3,7 +3,7 @@ import { badgeInfo } from "./badgeInfo";
 import { ICONS } from "./icons";
 
 const ID = /(?:customimages\/(\d+)p|assets\/(\d+)\/)/;
-const STYLE = "position:absolute;left:6px;top:6px;display:flex;gap:4px;padding:4px 6px;" +
+const STYLE = "position:absolute;left:6px;bottom:6px;display:flex;gap:4px;padding:4px 6px;" +
   "border-radius:8px;background:rgba(0,0,0,.65);z-index:20;pointer-events:none";
 
 /** Put a small corner badge on one portrait cover, once. */
@@ -14,7 +14,7 @@ function decorate(img: HTMLImageElement, opts: Record<number, string>, pads: Rec
   if (!info) return;
   const b = box.ownerDocument.createElement("div");
   b.className = "ss-badge"; b.style.cssText = STYLE;
-  b.innerHTML = ICONS[info.store] + (info.pad ? ICONS.pad : "");
+  b.innerHTML = ICONS[info.store] + (info.family ? ICONS.family : "") + (info.pad ? ICONS.pad : "");
   if (getComputedStyle(box).position === "static") box.style.position = "relative";
   box.appendChild(b);
 }

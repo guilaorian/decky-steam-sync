@@ -1,4 +1,5 @@
 import { controllerSupport, getSettings, heroicShortcuts } from "./api";
+import { refreshShared } from "./badgeInfo";
 import { startBadges, stopBadges } from "./badges";
 import { accountId, loggedIn, titleOf } from "./steam";
 
@@ -6,6 +7,7 @@ import { accountId, loggedIn, titleOf } from "./steam";
 export async function refreshBadges() {
   const cfg = await getSettings();
   if (!cfg.badges || !loggedIn()) return stopBadges();
+  refreshShared();
   const rows = await heroicShortcuts(accountId());
   const opts = Object.fromEntries(rows.map(([id, , o]) => [id, o]));
   startBadges(opts, {});

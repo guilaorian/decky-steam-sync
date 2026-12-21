@@ -1,5 +1,6 @@
 import { getGames, getSettings, heroicShortcuts, setSettings } from "./api";
 import { artPass } from "./artPass";
+import { syncFamily } from "./familySet";
 import { wanted } from "./filter";
 import { syncCollections } from "./storeSets";
 import { accountId, addShortcut, adoptShortcut, exists, hasTitle, loggedIn, removeShortcut, updateShortcut } from "./steam";
@@ -43,6 +44,7 @@ export async function syncNow(progress: (done: number, total: number) => void) {
       progress(++done, games.length);
     }
     await syncCollections(games, created, STORES);
+    await syncFamily();
     arted = await artPass(games, created, arted, !!cfg.sgdb_key);
   } catch (e) {
     await setSettings({ created, arted }); // keep ids of shortcuts already made, or the next sync duplicates them
