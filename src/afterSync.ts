@@ -12,7 +12,8 @@ import { Game } from "./types";
 export async function afterSync(games: Game[], created: Record<string, number>, arted: string[], sgdb: boolean, stores: string[]) {
   await syncCollections(games, created, stores);
   await syncFamily();
-  const others = await otherShortcuts(accountId());
+  const made = new Set(Object.values(created)); // the plugin's own Battle.net/EA/Ubisoft shortcuts aren't "yours"
+  const others = (await otherShortcuts(accountId())).filter(([id]) => !made.has(id));
   await syncApps(others);
   await syncOwnStores(others);
   arted = await artPass(games, created, arted, sgdb, (a) => setSettings({ arted: a }));
