@@ -1,4 +1,5 @@
 import { PanelSection, PanelSectionRow } from "@decky/ui";
+import { BnetPicker } from "./BnetPicker";
 import { ListEditor } from "./ListEditor";
 import { PrefixPicker } from "./PrefixPicker";
 import { Settings } from "./types";
@@ -13,7 +14,7 @@ export function WineSection({ cfg, save }: Props) {
       {!cfg.umu && <PanelSectionRow>umu-run not found: install umu-launcher</PanelSectionRow>}
       <ListEditor label="Ubisoft" idLabel="Ubisoft game id" items={cfg.ubisoft} onChange={(ubisoft) => save({ ubisoft })} />
       <ListEditor label="EA" idLabel="EA offerId" items={cfg.ea} onChange={(ea) => save({ ea })} />
-      <ListEditor label="Battle.net" idLabel="Battle.net productCode" items={cfg.bnet} onChange={(bnet) => save({ bnet })} />
+      <BnetPicker items={cfg.bnet} onChange={(bnet) => save({ bnet })} />
     </PanelSection>
   );
 }
