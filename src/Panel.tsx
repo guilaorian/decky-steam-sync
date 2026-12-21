@@ -7,6 +7,7 @@ import { StoreToggles } from "./StoreToggles";
 import { previewSync } from "./preview";
 import { syncNow } from "./sync";
 import { Settings } from "./types";
+import { BadgeToggle } from "./badges/BadgeToggle";
 
 export function Panel() {
   const [cfg, setCfg] = useState<Settings>();
@@ -27,6 +28,7 @@ export function Panel() {
         <PanelSectionRow><ButtonItem layout="below" onClick={run}>Sync now</ButtonItem></PanelSectionRow>
         <PanelSectionRow><ButtonItem layout="below" onClick={dry}>Dry run (no changes)</ButtonItem></PanelSectionRow>
         <PanelSectionRow>{status && status !== "Done" ? status : `Last sync: ${last}`}</PanelSectionRow>
+        <BadgeToggle on={cfg.badges} onChange={(badges) => save({ badges })} />
         <StoreToggles cfg={cfg} onChange={(enabled) => save({ enabled })} />
       </PanelSection>
       <PanelSection title="Wine games">

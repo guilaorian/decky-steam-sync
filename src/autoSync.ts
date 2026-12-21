@@ -1,6 +1,7 @@
 import { getSettings } from "./api";
 import { loggedIn } from "./steam";
 import { syncNow } from "./sync";
+import { showBadges } from "./badges/load";
 
 const DAY = 24 * 3600 * 1000;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -10,4 +11,5 @@ export async function autoSync() {
   for (let i = 0; i < 24 && !loggedIn(); i++) await wait(5000);
   const cfg = await getSettings();
   if (loggedIn() && Date.now() - cfg.last_sync > DAY) await syncNow(() => {});
+  await showBadges();
 }

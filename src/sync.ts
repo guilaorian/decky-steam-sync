@@ -4,6 +4,7 @@ import { syncCollections } from "./storeSets";
 import { addShortcut, exists, loggedIn, removeShortcut, updateShortcut } from "./steam";
 import { Game } from "./types";
 import { wanted } from "./wanted";
+import { loadBadges } from "./badges/load";
 
 export const STORES = ["Epic", "GOG", "Amazon", "Ubisoft", "EA", "Battle.net"];
 
@@ -51,5 +52,6 @@ export async function syncNow(progress: Progress) {
     await setSettings({ created }); // keep ids of shortcuts already made, or the next sync duplicates them
     throw e;
   }
+  loadBadges(games, created, cfg.badges, true).catch(() => {});
   return setSettings({ created, last_sync: Date.now(), counts: countBy(games) });
 }
