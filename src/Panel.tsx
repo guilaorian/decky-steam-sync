@@ -4,6 +4,7 @@ import { getSettings, setSettings } from "./api";
 import { ListEditor } from "./ListEditor";
 import { PrefixPicker } from "./PrefixPicker";
 import { StoreToggles } from "./StoreToggles";
+import { previewSync } from "./preview";
 import { syncNow } from "./sync";
 import { Settings } from "./types";
 
@@ -16,12 +17,16 @@ export function Panel() {
   const run = () => syncNow((d, t) => setStatus(`${d}/${t}`))
     .then((c) => { setCfg({ ...cfg, ...c }); setStatus("Done"); })
     .catch((e) => setStatus(String(e.message ?? e)));
+  const dry = () => previewSync()
+    .then((r) => setStatus(`Dry run: add ${r.create.length}, remove ${r.remove.length}`))
+    .catch((e) => setStatus(String(e.message ?? e)));
   const last = cfg.last_sync ? new Date(cfg.last_sync).toLocaleString() : "never";
   return (
     <>
       <PanelSection title="Steam Sync">
-        <PanelSectionRow><ButtonItem layout="below" onClick={run}>{status && status !== "Done" ? status : "Sync now"}</ButtonItem></PanelSectionRow>
-        <PanelSectionRow>{`Last sync: ${last}`}</PanelSectionRow>
+        <PanelSectionRow><ButtonItem layout="below" onClick={run}>Sync now</ButtonItem></PanelSectionRow>
+        <PanelSectionRow><ButtonItem layout="below" onClick={dry}>Dry run (no changes)</ButtonItem></PanelSectionRow>
+        <PanelSectionRow>{status && status !== "Done" ? status : `Last sync: ${last}`}</PanelSectionRow>
         <StoreToggles cfg={cfg} onChange={(enabled) => save({ enabled })} />
       </PanelSection>
       <PanelSection title="Wine games">
