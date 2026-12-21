@@ -14,7 +14,8 @@ function decorate(img: HTMLImageElement, opts: Record<number, string>, pads: Rec
   if (!info) return;
   const b = box.ownerDocument.createElement("div");
   b.className = "ss-badge"; b.style.cssText = STYLE;
-  b.innerHTML = ICONS[info.store] + (info.family ? ICONS.family : "") + (info.pad ? ICONS.pad : "");
+  const pad = info.pad === "full" ? ICONS.pad : info.pad === "partial" ? `<span style="opacity:.45">${ICONS.pad}</span>` : "";
+  b.innerHTML = ICONS[info.store] + (info.family ? ICONS.family : "") + pad;
   if (getComputedStyle(box).position === "static") box.style.position = "relative";
   box.appendChild(b);
 }
