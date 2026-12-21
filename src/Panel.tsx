@@ -18,7 +18,7 @@ export function Panel() {
     .then((c) => { setCfg({ ...cfg, ...c }); setStatus("Done"); })
     .catch((e) => setStatus(String(e.message ?? e)));
   const dry = () => previewSync()
-    .then((r) => setStatus(`Dry run: add ${r.create.length}, remove ${r.remove.length}`))
+    .then((r) => setStatus(`Dry run: add ${r.create.join(", ") || "nothing"}; remove ${r.remove.join(", ") || "nothing"}`))
     .catch((e) => setStatus(String(e.message ?? e)));
   const last = cfg.last_sync ? new Date(cfg.last_sync).toLocaleString() : "never";
   return (
