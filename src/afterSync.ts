@@ -3,6 +3,7 @@ import { syncApps } from "./appsSet";
 import { artPass } from "./artPass";
 import { syncFamily } from "./familySet";
 import { otherArt } from "./otherArt";
+import { syncOwnStores } from "./ownStoreSets";
 import { accountId } from "./steam";
 import { syncCollections } from "./storeSets";
 import { Game } from "./types";
@@ -13,6 +14,7 @@ export async function afterSync(games: Game[], created: Record<string, number>, 
   await syncFamily();
   const others = await otherShortcuts(accountId());
   await syncApps(others);
+  await syncOwnStores(others);
   arted = await artPass(games, created, arted, sgdb, (a) => setSettings({ arted: a }));
   return otherArt(others, arted, sgdb);
 }
