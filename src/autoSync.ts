@@ -1,13 +1,17 @@
-import { getSettings } from "./api";
+import { getSettings, setSettings } from "./api";
 import { loggedIn } from "./steam";
 import { syncNow } from "./sync";
 
 const DAY = 24 * 3600 * 1000;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const due = (c: { last_sync: number; synced_version: string; version: string }) =>
+  Date.now() - c.last_sync > DAY || c.synced_version !== c.version;
 
-/** On plugin load: wait for a Steam user, then sync if the last sync is over a day old or the plugin was updated. */
+/** On plugin load: wait for a Steam user, then sync if a day has passed or the plugin was updated.
+ *  A failure is kept in last_error so the panel can show it. */
 export async function autoSync() {
   for (let i = 0; i < 24 && !loggedIn(); i++) await wait(5000);
   const cfg = await getSettings();
-  if (loggedIn() && (Date.now() - cfg.last_sync > DAY || cfg.synced_version !== cfg.version)) await syncNow(() => {});
+  if (!loggedIn() || !due(cfg)) return;
+  await syncNow(() => {}).catch((e) => setSettings({ last_error: String(e?.stack ?? e).slice(0, 500) }));
 }
