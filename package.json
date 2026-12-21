@@ -1,6 +1,6 @@
 {
   "name": "decky-steam-sync",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Decky plugin: put every game you own but haven't installed into Steam",
   "type": "module",
   "scripts": {
