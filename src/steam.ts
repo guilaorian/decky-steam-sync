@@ -5,6 +5,7 @@ const w = window as any;
 
 export const loggedIn = () => !!w.App?.m_CurrentUser;
 export const exists = (id: number) => !!w.appStore.GetAppOverviewByAppID(id);
+export const titleOf = (id: number): string | undefined => w.appStore.GetAppOverviewByAppID(id)?.display_name;
 export const hasTitle = (t: string) =>
   w.appStore.allApps.some((a: any) => a.app_type === 1073741824 && a.display_name === t);
 
