@@ -1,9 +1,10 @@
 """Steam Sync backend: lists the games the Steam side should have shortcuts for."""
 import asyncio
+import os
 
 import decky
 
-from steamsync import adopt, art, controller, sgdb, heroic_games, prefix_games, prefixes, store
+from steamsync import adopt, art, controller, sgdb, steamart, heroic_games, prefix_games, prefixes, store
 from steamsync.wine import has_umu
 
 
@@ -31,6 +32,13 @@ class Plugin:
 
     async def controller_support(self, titles):
         return await asyncio.to_thread(controller.support, titles)
+
+    async def steam_art(self, title):
+        """Art from the matching Steam store page; None when Steam could not be reached (retry later)."""
+        try:
+            return await asyncio.to_thread(steamart.art, title, os.path.join(decky.DECKY_PLUGIN_SETTINGS_DIR, "icons"))
+        except (OSError, ValueError, KeyError, IndexError):
+            return None
 
     async def sgdb_art(self, title):
         key = store.load().get("sgdb_key", "")
