@@ -1,6 +1,6 @@
 import { getGames, getSettings } from "./api";
 import { Game } from "./types";
-import { exists, hasTitle, loggedIn } from "./steam";
+import { exists, hasTitle, loggedIn, titleOf } from "./steam";
 
 const isNew = (g: Game, created: Record<string, number>) =>
   !(created[g.key] && exists(created[g.key])) && !(g.installed && hasTitle(g.title));
@@ -11,6 +11,6 @@ export async function previewSync() {
   const wanted = new Set(games.map((g) => g.key));
   return {
     create: games.filter((g) => isNew(g, cfg.created)).map((g) => g.title),
-    remove: Object.keys(cfg.created).filter((k) => !wanted.has(k)),
+    remove: Object.entries(cfg.created).filter(([k]) => !wanted.has(k)).map(([k, id]) => titleOf(id) ?? k),
   };
 }
