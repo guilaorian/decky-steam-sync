@@ -3,10 +3,11 @@ import { badgeInfo } from "./badgeInfo";
 import { ICONS } from "./icons";
 
 /** Bump when badge drawing changes, so badges from an older load are redrawn. */
-const V = "4";
+const V = "5";
 const ID = /(?:customimages\/(\d+)p|assets\/(\d+)\/)/;
-const STYLE = "position:absolute;left:6px;bottom:6px;display:flex;gap:4px;padding:4px 6px;" +
-  "border-radius:8px;background:rgba(0,0,0,.65);z-index:20;pointer-events:none";
+// No box behind the icons (it showed as a dark pill on bright covers): a shadow keeps them readable.
+const STYLE = "position:absolute;left:8px;bottom:8px;display:flex;gap:5px;z-index:20;pointer-events:none;" +
+  "filter:drop-shadow(0 0 2px rgba(0,0,0,.9)) drop-shadow(0 1px 3px rgba(0,0,0,.7))";
 
 /** Put a small corner badge on one portrait cover, once. */
 function decorate(img: HTMLImageElement, opts: Record<number, string>, pads: Record<string, string | null>) {
@@ -19,7 +20,7 @@ function decorate(img: HTMLImageElement, opts: Record<number, string>, pads: Rec
   if (!info) return;
   const b = box.ownerDocument.createElement("div");
   b.className = "ss-badge"; b.dataset.v = V; b.style.cssText = STYLE;
-  const pad = info.pad === "full" ? ICONS.pad : info.pad === "partial" ? `<span style="opacity:.45">${ICONS.pad}</span>` : "";
+  const pad = info.pad === "full" ? ICONS.pad : info.pad === "partial" ? `<span style="opacity:.6">${ICONS.pad}</span>` : "";
   b.innerHTML = ICONS[info.store] + (info.family ? ICONS.family : "") + pad;
   if (getComputedStyle(box).position === "static") box.style.position = "relative";
   box.appendChild(b);
