@@ -7,4 +7,5 @@ export type Settings = {
   enabled: Record<string, boolean>; prefix: string; ea: Entry[]; bnet: Entry[];
   ubisoft: Entry[]; created: Record<string, number>; last_sync: number;
   counts?: Record<string, number>; prefixes: string[]; umu: boolean; art_plugin: boolean;
+  skip: string[]; badges: boolean;
 };

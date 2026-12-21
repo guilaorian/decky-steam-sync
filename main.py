@@ -1,7 +1,9 @@
 """Steam Sync backend: lists the games the Steam side should have shortcuts for."""
+import asyncio
+
 import decky
 
-from steamsync import art, heroic_games, prefix_games, prefixes, store
+from steamsync import adopt, art, controller, heroic_games, prefix_games, prefixes, store
 from steamsync.wine import has_umu
 
 
@@ -22,4 +24,10 @@ class Plugin:
         return heroic_games.games(decky.DECKY_USER_HOME, en) + prefix_games.games(cfg, en)
 
     async def get_art(self, url):
-        return art.fetch(url)
+        return await asyncio.to_thread(art.fetch, url)
+
+    async def heroic_shortcuts(self, account):
+        return adopt.heroic_shortcuts(decky.DECKY_USER_HOME, account)
+
+    async def controller_support(self, titles):
+        return await asyncio.to_thread(controller.support, titles)
