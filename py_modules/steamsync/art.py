@@ -1,23 +1,7 @@
 """Fetch a cover as base64 for Steam (the frontend fits it to portrait)."""
 import base64
-import glob
-import os
-
-import decky
 
 from .net import get
-
-
-def _plugin(pattern):
-    return bool(glob.glob(os.path.join(decky.DECKY_HOME, "plugins", pattern)))
-
-
-def steamgriddb():
-    return _plugin("*teamgrid*")
-
-
-def tabmaster():
-    return _plugin("*ab*aster*")
 
 
 def _url(url):
