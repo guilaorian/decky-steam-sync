@@ -5,7 +5,7 @@ export type Game = {
 export type Entry = { title: string; id: string };
 export type Settings = {
   enabled: Record<string, boolean>; prefix: string; ea: Entry[]; bnet: Entry[];
-  ubisoft: Entry[]; created: Record<string, number>; last_sync: number;
+  ubisoft: Entry[]; created: Record<string, number>; last_sync: number; version: string; synced_version: string;
   counts?: Record<string, number>; prefixes: string[]; umu: boolean; art_plugin: boolean;
   skip: string[]; badges: boolean; arted?: string[]; sgdb_key?: string; tabmaster?: boolean;
 };

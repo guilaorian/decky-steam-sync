@@ -12,7 +12,8 @@ class Plugin:
     async def get_settings(self):
         cfg = store.load()
         return {**cfg, "prefixes": prefixes.detect(decky.DECKY_USER_HOME), "umu": has_umu(),
-                "art_plugin": art.steamgriddb(), "tabmaster": art.tabmaster()}
+                "art_plugin": art.steamgriddb(), "tabmaster": art.tabmaster(),
+                "version": decky.DECKY_PLUGIN_VERSION}
 
     async def set_settings(self, patch):
         cfg = {**store.load(), **patch}
