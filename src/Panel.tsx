@@ -2,6 +2,7 @@ import { ButtonItem, PanelSection, PanelSectionRow, ToggleField } from "@decky/u
 import { useEffect, useState } from "react";
 import { getSettings, setSettings } from "./api";
 import { refreshBadges } from "./badgeData";
+import { Extras } from "./Extras";
 import { ListEditor } from "./ListEditor";
 import { PrefixPicker } from "./PrefixPicker";
 import { StoreToggles } from "./StoreToggles";
@@ -34,6 +35,7 @@ export function Panel() {
         </PanelSectionRow>
         <StoreToggles cfg={cfg} onChange={(enabled) => save({ enabled })} />
       </PanelSection>
+      <Extras cfg={cfg} save={save} />
       <PanelSection title="Wine games">
         <PrefixPicker cfg={cfg} onChange={(prefix) => save({ prefix })} />
         {!cfg.umu && <PanelSectionRow>umu-run not found: install umu-launcher</PanelSectionRow>}

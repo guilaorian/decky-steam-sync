@@ -25,3 +25,14 @@ Heroic shortcuts you made before (by hand or with another tool) are taken over i
 ## Store badges
 
 Covers in your library get a small corner badge: Steam, Epic, GOG or Amazon, plus a gamepad when the game has full controller support (from Steam's store data). Turn it off with "Store badges on covers".
+
+## Best with these plugins
+
+Install both from the Decky store:
+
+- **SteamGridDB**: swap any cover by hand. For automatic covers, heroes, logos and wide covers on every synced game, paste your own free SteamGridDB API key (steamgriddb.com > Preferences > API) into Steam Sync's "SteamGridDB API key" field.
+- **TabMaster**: make library tabs from Steam Sync's collections:
+  - **Heroic**: filter *Collection* = `Heroic`.
+  - **Installed** (real installs only): *Installed* = yes AND (*Collection* `Heroic` inverted OR *Collection* `Heroic Installed`). Steam marks every shortcut as installed; the `Heroic Installed` collection is how the tab tells real installs apart.
+  - **Family Shared**: *Family Sharing* = yes. Add *Family Sharing* inverted to other tabs to keep shared games out of them.
+  - One tab per store: *Collection* = `Epic`, `GOG`, `Amazon`, etc.

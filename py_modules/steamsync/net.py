@@ -11,7 +11,7 @@ def _ctx():
     return ssl.create_default_context(cafile=ca) if ca else ssl.create_default_context()
 
 
-def get(url, timeout=10):
-    req = urllib.request.Request(url, headers={"User-Agent": "decky-steam-sync"})
+def get(url, timeout=10, headers=None):
+    req = urllib.request.Request(url, headers={"User-Agent": "decky-steam-sync", **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout, context=_ctx()) as r:
         return r.read()

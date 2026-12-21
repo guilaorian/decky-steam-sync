@@ -43,7 +43,7 @@ export async function syncNow(progress: (done: number, total: number) => void) {
       progress(++done, games.length);
     }
     await syncCollections(games, created, STORES);
-    arted = await artPass(games, created, arted);
+    arted = await artPass(games, created, arted, !!cfg.sgdb_key);
   } catch (e) {
     await setSettings({ created, arted }); // keep ids of shortcuts already made, or the next sync duplicates them
     throw e;

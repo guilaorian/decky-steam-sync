@@ -8,8 +8,16 @@ import decky
 from .net import get
 
 
+def _plugin(pattern):
+    return bool(glob.glob(os.path.join(decky.DECKY_HOME, "plugins", pattern)))
+
+
 def steamgriddb():
-    return bool(glob.glob(os.path.join(decky.DECKY_HOME, "plugins", "*teamgrid*")))
+    return _plugin("*teamgrid*")
+
+
+def tabmaster():
+    return _plugin("*ab*aster*")
 
 
 def _url(url):

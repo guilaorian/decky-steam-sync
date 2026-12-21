@@ -3,8 +3,8 @@ import { badgeInfo } from "./badgeInfo";
 import { ICONS } from "./icons";
 
 const ID = /(?:customimages\/(\d+)p|assets\/(\d+)\/)/;
-const STYLE = "position:absolute;left:6px;bottom:6px;display:flex;gap:4px;padding:4px 6px;" +
-  "border-radius:8px;background:rgba(0,0,0,.65);z-index:5;pointer-events:none";
+const STYLE = "position:absolute;left:6px;top:6px;display:flex;gap:4px;padding:4px 6px;" +
+  "border-radius:8px;background:rgba(0,0,0,.65);z-index:20;pointer-events:none";
 
 /** Put a small corner badge on one portrait cover, once. */
 function decorate(img: HTMLImageElement, opts: Record<number, string>, pads: Record<string, string | null>) {
