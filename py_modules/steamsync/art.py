@@ -11,8 +11,8 @@ def steamgriddb():
     return bool(glob.glob(os.path.join(decky.DECKY_HOME, "plugins", "*teamgrid*")))
 
 
-def fetch(url):
-    if not url or steamgriddb():
+def fetch(url, force=False):
+    if not url or (steamgriddb() and not force):
         return None
     url = ("https:" if url.startswith("//") else "") + url
     if "epicgames" in url:

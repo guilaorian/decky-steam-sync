@@ -1,4 +1,5 @@
 """Turn Heroic's cached libraries into the plugin's game list."""
+from .filters import skipped
 from .heroic import RUNNERS, config_dir, installed, launch
 from .jsonfile import read
 
@@ -10,7 +11,7 @@ def _rows(cfg, file, key):
 
 def _game(store, runner, flat, have, g):
     app = g.get("app_name") or g.get("appName")
-    if not app or g.get("is_dlc"):
+    if not app or g.get("is_dlc") or skipped(g):
         return None
     exe, opts = launch(flat, runner, app)
     return {"key": f"{store}:{app}", "store": store, "title": g.get("title"),
