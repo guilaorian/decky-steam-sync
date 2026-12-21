@@ -3,7 +3,7 @@ import asyncio
 
 import decky
 
-from steamsync import adopt, art, controller, heroic_games, prefix_games, prefixes, store
+from steamsync import adopt, art, controller, sgdb, heroic_games, prefix_games, prefixes, store
 from steamsync.wine import has_umu
 
 
@@ -11,7 +11,7 @@ class Plugin:
     async def get_settings(self):
         cfg = store.load()
         return {**cfg, "prefixes": prefixes.detect(decky.DECKY_USER_HOME), "umu": has_umu(),
-                "art_plugin": art.steamgriddb()}
+                "art_plugin": art.steamgriddb(), "tabmaster": art.tabmaster()}
 
     async def set_settings(self, patch):
         cfg = {**store.load(), **patch}
@@ -31,3 +31,7 @@ class Plugin:
 
     async def controller_support(self, titles):
         return await asyncio.to_thread(controller.support, titles)
+
+    async def sgdb_art(self, title):
+        key = store.load().get("sgdb_key", "")
+        return await asyncio.to_thread(sgdb.art, key, title) if key else {}

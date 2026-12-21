@@ -7,3 +7,4 @@ export const getGames = callable<[], Game[]>("get_games");
 export const getArt = callable<[url: string], string | null>("get_art");
 export const heroicShortcuts = callable<[account: number], [number, string, string][]>("heroic_shortcuts");
 export const controllerSupport = callable<[titles: string[]], Record<string, string | null>>("controller_support");
+export const sgdbArt = callable<[title: string], Partial<Record<"grid" | "wide" | "hero" | "logo", string | null>>>("sgdb_art");

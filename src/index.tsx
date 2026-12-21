@@ -7,6 +7,7 @@ import { stopBadges } from "./badges";
 import { Panel } from "./Panel";
 
 export default definePlugin(() => {
+  refreshBadges().catch(() => {});
   autoSync().catch(() => {}).finally(() => refreshBadges().catch(() => {}));
   return {
     name: "Steam Sync",
