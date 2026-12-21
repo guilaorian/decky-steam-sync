@@ -13,4 +13,4 @@ def lookup(title):
     except (OSError, ValueError):
         return None
     same = [i for i in items if i.get("name", "").lower() == title.lower()]
-    return (same or items or [{}])[0].get("controller_support")
+    return (same or items or [{}])[0].get("controller_support", "")
