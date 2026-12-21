@@ -3,11 +3,11 @@ import json
 import os
 import time
 import urllib.parse
-import urllib.request
 
 import decky
 
 from .jsonfile import read
+from .net import get
 
 PATH = os.path.join(decky.DECKY_PLUGIN_SETTINGS_DIR, "controller.json")
 
@@ -16,8 +16,7 @@ def _lookup(title):
     q = urllib.parse.quote(title)
     url = f"https://store.steampowered.com/api/storesearch/?term={q}&cc=US&l=english"
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "decky-steam-sync"})
-        items = json.load(urllib.request.urlopen(req, timeout=10)).get("items", [])
+        items = json.loads(get(url)).get("items", [])
     except (OSError, ValueError):
         return None
     exact = [i for i in items if i.get("name", "").lower() == title.lower()]

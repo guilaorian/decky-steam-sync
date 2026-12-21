@@ -7,7 +7,7 @@ import decky
 STORES = ["Epic", "GOG", "Amazon", "Ubisoft", "EA", "Battle.net"]
 DEFAULTS = {"enabled": {s: True for s in STORES}, "prefix": "",
             "ea": [], "bnet": [], "ubisoft": [], "created": {}, "last_sync": 0,
-            "skip": [], "badges": True}
+            "skip": [], "badges": True, "arted": []}
 
 
 def _path():

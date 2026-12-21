@@ -1,4 +1,5 @@
 import { getGames, getSettings, heroicShortcuts, setSettings } from "./api";
+import { artPass } from "./artPass";
 import { wanted } from "./filter";
 import { syncCollections } from "./storeSets";
 import { accountId, addShortcut, adoptShortcut, exists, hasTitle, loggedIn, removeShortcut, updateShortcut } from "./steam";
@@ -35,16 +36,17 @@ export async function syncNow(progress: (done: number, total: number) => void) {
   const games = wanted(all, cfg.skip ?? []), created = { ...cfg.created };
   const known = Object.fromEntries(rows.map(([id, name]) => [name, id]));
   dropStale(games, created);
-  let done = 0;
+  let done = 0, arted = cfg.arted ?? [];
   try {
     for (const g of games) {
       await ensure(g, created, known);
       progress(++done, games.length);
     }
     await syncCollections(games, created, STORES);
+    arted = await artPass(games, created, arted);
   } catch (e) {
-    await setSettings({ created }); // keep ids of shortcuts already made, or the next sync duplicates them
+    await setSettings({ created, arted }); // keep ids of shortcuts already made, or the next sync duplicates them
     throw e;
   }
-  return setSettings({ created, last_sync: Date.now(), counts: countBy(games) });
+  return setSettings({ created, arted, last_sync: Date.now(), counts: countBy(games) });
 }

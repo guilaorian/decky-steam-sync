@@ -11,18 +11,18 @@ export const titleOf = (id: number): string | undefined => w.appStore.GetAppOver
 export const hasTitle = (t: string) =>
   w.appStore.allApps.some((a: any) => a.app_type === 1073741824 && a.display_name === t);
 
-/** Set the cover (any shape, fitted to 600x900); with `clear`, drop old custom art when there is none. */
-async function art(id: number, url: string | null, clear = false) {
-  const b64 = url && (await getArt(url));
-  if (b64) w.SteamClient.Apps.SetCustomArtworkForApp(id, await cover(b64), "jpg", 0);
-  else if (clear) w.SteamClient.Apps.ClearCustomArtworkForApp(id, 0);
+/** Set the cover (any shape, fitted to 600x900); keep the old one if the download fails. */
+export async function art(id: number, url: string | null) {
+  const b64 = url && (await getArt(url).catch(() => null));
+  if (!b64) return false;
+  w.SteamClient.Apps.SetCustomArtworkForApp(id, await cover(b64), "jpg", 0);
+  return true;
 }
 
 export async function addShortcut(g: Game): Promise<number> {
   const id = await w.SteamClient.Apps.AddShortcut(g.title, g.exe, "/usr/bin", g.opts);
   w.SteamClient.Apps.SetShortcutName(id, g.title);
   w.SteamClient.Apps.SetAppLaunchOptions(id, g.opts);
-  await art(id, g.art);
   return id;
 }
 
@@ -31,10 +31,7 @@ export const updateShortcut = (id: number, g: Game) => {
   w.SteamClient.Apps.SetAppLaunchOptions(id, g.opts);
 };
 
-/** Take over a Heroic shortcut someone made before: fix its launch line and give it a clean cover. */
-export async function adoptShortcut(id: number, g: Game) {
-  updateShortcut(id, g);
-  await art(id, g.art, true);
-}
+/** Take over a Heroic shortcut someone made before: fix its launch line (the cover is redone by the art pass). */
+export const adoptShortcut = (id: number, g: Game) => updateShortcut(id, g);
 
 export const removeShortcut = (id: number) => w.SteamClient.Apps.RemoveShortcut(id);

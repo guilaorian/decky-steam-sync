@@ -2,9 +2,10 @@
 import base64
 import glob
 import os
-import urllib.request
 
 import decky
+
+from .net import get
 
 
 def steamgriddb():
@@ -20,9 +21,7 @@ def fetch(url):
     if not url:
         return None
     try:
-        req = urllib.request.Request(_url(url), headers={"User-Agent": "decky-steam-sync"})
-        with urllib.request.urlopen(req, timeout=10) as r:
-            b = r.read()
+        b = get(_url(url))
     except (OSError, ValueError):
         return None
     return base64.b64encode(b).decode()
