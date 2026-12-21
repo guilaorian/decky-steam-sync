@@ -17,5 +17,6 @@ class SettingsApi:
         return cfg
 
     async def get_games(self):
-        cfg = store.load()
-        return heroic_games.games(decky.DECKY_USER_HOME, cfg["enabled"]) + prefix_games.games(cfg, cfg["enabled"])
+        cfg, home = store.load(), decky.DECKY_USER_HOME
+        found = prefixes.detect(home)
+        return heroic_games.games(home, cfg["enabled"]) + prefix_games.games(cfg, cfg["enabled"], found)
