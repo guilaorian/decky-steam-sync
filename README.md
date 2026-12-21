@@ -33,6 +33,6 @@ Install both from the Decky store:
 - **SteamGridDB**: swap any cover by hand. To use SteamGridDB's art over Steam's on every synced game, paste your own free SteamGridDB API key (steamgriddb.com > Preferences > API) into Steam Sync's "SteamGridDB API key" field.
 - **TabMaster**: make library tabs from Steam Sync's collections:
   - **Heroic**: filter *Collection* = `Heroic`.
-  - **Installed** (real installs only): *Installed* = yes AND (*Collection* `Heroic` inverted OR *Collection* `Heroic Installed`). Steam marks every shortcut as installed; the `Heroic Installed` collection is how the tab tells real installs apart.
+  - **Installed** (real installs only): *Installed* = yes AND *Collection* `Not Installed` inverted AND *Collection* `Apps` inverted. Steam marks every shortcut as installed; `Not Installed` is how the tab tells real installs apart.
   - **Family Shared**: *Family Sharing* = yes. Add *Family Sharing* inverted to other tabs to keep shared games out of them.
   - One tab per store: *Collection* = `Epic`, `GOG`, `Amazon`, etc.
