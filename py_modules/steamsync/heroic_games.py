@@ -14,7 +14,7 @@ def _game(store, runner, flat, have, g):
     if not app or g.get("is_dlc") or skipped(g):
         return None
     exe, opts = launch(flat, runner, app)
-    return {"key": f"{store}:{app}", "store": store, "title": g.get("title"),
+    return {"key": f"{store}:{app}", "store": store, "title": (g.get("title") or "").strip(),
             "exe": exe, "opts": opts, "installed": app in have, "art": g.get("art_square")}
 
 

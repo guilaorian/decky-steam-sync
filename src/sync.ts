@@ -1,7 +1,9 @@
-import { getGames, getSettings, setSettings } from "./api";
+import { setSettings } from "./api";
+import { shortcutId } from "./library";
 import { syncCollections } from "./storeSets";
-import { addShortcut, exists, hasTitle, loggedIn, removeShortcut, updateShortcut } from "./steam";
+import { addShortcut, exists, loggedIn, removeShortcut, updateShortcut } from "./steam";
 import { Game } from "./types";
+import { wanted } from "./wanted";
 
 const STORES = ["Epic", "GOG", "Amazon", "Ubisoft", "EA", "Battle.net"];
 
@@ -9,7 +11,9 @@ async function ensure(g: Game, created: Record<string, number>) {
   const id = created[g.key];
   if (id && exists(id)) return updateShortcut(id, g);
   delete created[g.key];
-  if (g.installed && hasTitle(g.title)) return;
+  const old = shortcutId(g.title); // e.g. made by Heroic or the old Legion scripts
+  if (old && g.installed) return;
+  if (old) return updateShortcut((created[g.key] = old), g);
   created[g.key] = await addShortcut(g);
 }
 
@@ -25,17 +29,23 @@ function dropStale(games: Game[], created: Record<string, number>) {
 const countBy = (games: Game[]) =>
   Object.fromEntries(STORES.map((s) => [s, games.filter((g) => g.store === s).length]));
 
-export async function syncNow(progress: (done: number, total: number) => void) {
+async function ensureAll(games: Game[], created: Record<string, number>, progress: Progress) {
+  let done = 0;
+  for (const g of games) {
+    await ensure(g, created);
+    progress(++done, games.length);
+  }
+}
+
+type Progress = (done: number, total: number) => void;
+
+export async function syncNow(progress: Progress) {
   if (!loggedIn()) throw new Error("Steam has no user logged in yet");
-  const [cfg, games] = await Promise.all([getSettings(), getGames()]);
+  const { cfg, games } = await wanted();
   const created = { ...cfg.created };
   dropStale(games, created);
-  let done = 0;
   try {
-    for (const g of games) {
-      await ensure(g, created);
-      progress(++done, games.length);
-    }
+    await ensureAll(games, created, progress);
     await syncCollections(games, created, STORES);
   } catch (e) {
     await setSettings({ created }); // keep ids of shortcuts already made, or the next sync duplicates them
