@@ -11,6 +11,7 @@ export async function addShortcut(g: Game): Promise<number> {
 
 export const updateShortcut = (id: number, g: Game) => {
   w.SteamClient.Apps.SetShortcutName(id, g.title);
+  w.SteamClient.Apps.SetShortcutExe(id, g.exe);
   w.SteamClient.Apps.SetAppLaunchOptions(id, g.opts);
 };
 

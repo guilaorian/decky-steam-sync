@@ -6,7 +6,8 @@ import types
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "py_modules"))
 sys.modules["decky"] = types.SimpleNamespace(DECKY_HOME="/nope", DECKY_PLUGIN_SETTINGS_DIR="/nope",
-                                             DECKY_USER_HOME="/nope", DECKY_PLUGIN_VERSION="0")
+                                             DECKY_USER_HOME="/nope", DECKY_PLUGIN_VERSION="0",
+                                             DECKY_PLUGIN_DIR="/plugin")
 
 
 def put(path, data):
