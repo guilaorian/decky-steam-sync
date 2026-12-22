@@ -15,5 +15,5 @@ def games(home):
 
 
 def target(exe, opts, faugus):
-    game = re.search(r"--game\s+(\S+)", opts)
+    game = re.search(r"--game\W+([\w.-]+)", opts)
     return faugus.get(game[1], exe) if game and "faugus" in exe else f"{exe} {opts}".strip()

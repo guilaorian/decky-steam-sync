@@ -9,6 +9,7 @@ class Shortcuts(unittest.TestCase):
         f = {"me": "C:/EA Games/ME/Launcher.exe"}
         self.assertEqual(faugus.target("/usr/bin/faugus-launcher", "--game me", f), f["me"])
         self.assertEqual(faugus.target("/bin/kodi", "", f), "/bin/kodi")
+        self.assertEqual(faugus.target('"/usr/bin/faugus-launcher"', '"--game" "me"', f), f["me"])
 
     def test_store_name_match(self):
         self.assertEqual(titles.base("Death Stranding Director's Cut"), titles.base("DEATH STRANDING™"))
