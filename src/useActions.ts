@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { setSettings } from "./api";
 import { refreshBadges } from "./badgeData";
 import { previewSync } from "./preview";
 import { syncNow } from "./sync";
@@ -12,7 +13,7 @@ export function useActions(cfg: Settings | undefined, setCfg: (c: Settings) => v
   const [status, setStatus] = useState("");
   const run = () => once(() => syncNow((d, t) => setStatus(`${d}/${t}`)))
     .then((c) => { setCfg({ ...cfg!, ...c }); setStatus("Done"); refreshBadges(); })
-    .catch((e) => setStatus(msg(e)));
+    .catch((e) => { setStatus(`Sync failed: ${msg(e)}`); setSettings({ last_error: msg(e).slice(0, 500) }); });
   const dry = () => previewSync()
     .then((r) => setStatus(`Dry run: add ${r.create.join(", ") || "nothing"}; remove ${r.remove.join(", ") || "nothing"}`))
     .catch((e) => setStatus(msg(e)));
