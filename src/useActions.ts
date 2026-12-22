@@ -2,6 +2,7 @@ import { useState } from "react";
 import { refreshBadges } from "./badgeData";
 import { previewSync } from "./preview";
 import { syncNow } from "./sync";
+import { once } from "./syncLock";
 import { Settings } from "./types";
 
 const msg = (e: any) => String(e.message ?? e);
@@ -9,7 +10,7 @@ const msg = (e: any) => String(e.message ?? e);
 /** The panel's Sync now and Dry run buttons, with a status line. */
 export function useActions(cfg: Settings | undefined, setCfg: (c: Settings) => void) {
   const [status, setStatus] = useState("");
-  const run = () => syncNow((d, t) => setStatus(`${d}/${t}`))
+  const run = () => once(() => syncNow((d, t) => setStatus(`${d}/${t}`)))
     .then((c) => { setCfg({ ...cfg!, ...c }); setStatus("Done"); refreshBadges(); })
     .catch((e) => setStatus(msg(e)));
   const dry = () => previewSync()
