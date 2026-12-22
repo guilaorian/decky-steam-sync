@@ -1,5 +1,6 @@
 import { getGames, getSettings, heroicShortcuts, setSettings } from "./api";
 import { afterSync } from "./afterSync";
+import { dropDuplicates } from "./dedupe";
 import { dropStale, ensure } from "./ensure";
 import { wanted } from "./filter";
 import { accountId, loggedIn } from "./steam";
@@ -18,6 +19,7 @@ export async function syncNow(progress: (done: number, total: number) => void) {
   let done = 0, arted = cfg.arted ?? [];
   try {
     for (const g of games) { await ensure(g, created, known); progress(++done, games.length); }
+    await dropDuplicates(games, created);
     arted = await afterSync(games, created, arted, !!cfg.sgdb_key, STORES);
   } catch (e) {
     await setSettings({ created, arted }); // keep ids of shortcuts already made, or the next sync duplicates them
