@@ -2,9 +2,16 @@
 import os
 import shutil
 
+import decky
+
+FAUGUS = (".local", "share", "faugus-launcher", "umu-run")
+
 
 def runner():
-    return shutil.which("umu-run") or "/usr/bin/umu-run"
+    """System umu-run, else the copy Faugus bundles."""
+    bundled = os.path.join(decky.DECKY_USER_HOME, *FAUGUS)
+    found = shutil.which("umu-run") or "/usr/bin/umu-run"
+    return found if os.path.exists(found) or not os.path.exists(bundled) else bundled
 
 
 def launch(prefix, url):
