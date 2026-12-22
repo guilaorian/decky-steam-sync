@@ -1,6 +1,7 @@
 import { getSettings, setSettings } from "./api";
 import { loggedIn } from "./steam";
 import { syncNow } from "./sync";
+import { once } from "./syncLock";
 
 const DAY = 24 * 3600 * 1000;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -13,5 +14,5 @@ export async function autoSync() {
   for (let i = 0; i < 24 && !loggedIn(); i++) await wait(5000);
   const cfg = await getSettings();
   if (!loggedIn() || !due(cfg)) return;
-  await syncNow(() => {}).catch((e) => setSettings({ last_error: String(e?.stack ?? e).slice(0, 500) }));
+  await once(() => syncNow(() => {})).catch((e) => setSettings({ last_error: String(e?.stack ?? e).slice(0, 500) }));
 }
