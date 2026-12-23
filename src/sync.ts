@@ -25,5 +25,5 @@ export async function syncNow(progress: (done: number, total: number) => void) {
     await setSettings({ created, arted }); // keep ids of shortcuts already made, or the next sync duplicates them
     throw e;
   }
-  return setSettings({ created, arted, last_sync: Date.now(), counts: countBy(games), synced_version: cfg.version, last_error: "" });
+  return setSettings({ created, arted, last_sync: Date.now(), counts: countBy(games), synced_version: cfg.version, last_error: "", last_error_at: 0 });
 }

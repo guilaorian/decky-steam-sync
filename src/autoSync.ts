@@ -14,5 +14,5 @@ export async function autoSync() {
   for (let i = 0; i < 24 && !loggedIn(); i++) await wait(5000);
   const cfg = await getSettings();
   if (!loggedIn() || !due(cfg)) return;
-  await once(() => syncNow(() => {})).catch((e) => setSettings({ last_error: String(e?.stack ?? e).slice(0, 500) }));
+  await once(() => syncNow(() => {})).catch((e) => setSettings({ last_error: String(e?.stack ?? e).slice(0, 500), last_error_at: Date.now() }));
 }
