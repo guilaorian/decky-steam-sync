@@ -19,7 +19,7 @@ export function Panel() {
     <PanelSection title="Steam Sync">
       <PanelSectionRow><ButtonItem layout="below" onClick={run}>Sync now</ButtonItem></PanelSectionRow>
       <PanelSectionRow><ButtonItem layout="below" onClick={dry}>Dry run (no changes)</ButtonItem></PanelSectionRow>
-      <PanelSectionRow>{status && status !== "Done" ? status : cfg.last_error ? `Last sync failed: ${cfg.last_error.split("\n")[0]}` : `Last sync: ${last}`}</PanelSectionRow>
+      <PanelSectionRow>{status && status !== "Done" ? status : cfg.last_error ? `Last sync failed (${cfg.last_error_at ? new Date(cfg.last_error_at).toLocaleString() : "unknown time"}): ${cfg.last_error.split("\n")[0]}` : `Last sync: ${last}`}</PanelSectionRow>
       <PanelSectionRow><ToggleField label="Store badges on covers" checked={cfg.badges !== false}
         onChange={(badges) => save({ badges }).then(refreshBadges)} /></PanelSectionRow>
       <StoreToggles cfg={cfg} onChange={(enabled) => save({ enabled })} />
