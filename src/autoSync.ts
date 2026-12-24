@@ -1,4 +1,5 @@
 import { getSettings, setSettings } from "./api";
+import { syncsHere } from "./accounts";
 import { libraryReady } from "./ready";
 import { syncNow } from "./sync";
 import { once } from "./syncLock";
@@ -13,6 +14,6 @@ const due = (c: { last_sync: number; synced_version: string; version: string }) 
 export async function autoSync() {
   for (let i = 0; i < 120 && !libraryReady(); i++) await wait(5000);
   const cfg = await getSettings();
-  if (!libraryReady() || !due(cfg)) return;
+  if (!libraryReady() || !due(cfg) || !syncsHere(cfg)) return;
   await once(() => syncNow(() => {})).catch((e) => setSettings({ last_error: String(e?.stack ?? e).slice(0, 500), last_error_at: Date.now() }));
 }
