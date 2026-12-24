@@ -20,6 +20,10 @@ class PerUser(unittest.TestCase):
         self.assertEqual(peruser.view(cfg, 1)["created"], {"Epic:a": 10})
         self.assertFalse(cfg["badges"])
 
+    def test_store_switches_per_account(self):
+        cfg = peruser.write({**BASE, "enabled": {"EA": True}}, {"enabled": {"EA": False}}, 2)
+        self.assertEqual((peruser.view(cfg, 1)["enabled"], peruser.view(cfg, 2)["enabled"]), ({"EA": True}, {"EA": False}))
+
     def test_no_account_is_plain_merge(self):
         self.assertEqual(peruser.write(BASE, {"badges": False}, None)["badges"], False)
 

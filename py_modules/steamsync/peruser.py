@@ -1,6 +1,6 @@
-"""Per Steam account settings: each account keeps its own shortcut ids and art progress.
+"""Per Steam account settings: each account keeps its own shortcut ids, art progress and store switches.
 The first account to sync keeps the plugin's older, shared lists."""
-PER = ("created", "arted")
+PER = ("created", "arted", "enabled")
 
 
 def view(cfg, account):
@@ -10,7 +10,7 @@ def view(cfg, account):
     own = cfg.get("per_account", {}).get(str(account))
     if own is None:
         first = (cfg.get("accounts") or [account])[0]
-        own = {k: cfg.get(k) for k in PER} if first == account else {"created": {}, "arted": []}
+        own = {k: cfg.get(k) for k in PER} if first == account else {"created": {}, "arted": [], "enabled": cfg.get("enabled")}
     return {**cfg, **own}
 
 
