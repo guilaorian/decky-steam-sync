@@ -1,9 +1,9 @@
+import { findUserCollection } from "./userCols";
+
 const w = window as any;
 
 function collection(name: string) {
-  const cs = w.collectionStore;
-  return cs.userCollections.find((c: any) => c.displayName === name)
-    ?? cs.NewUnsavedCollection(name, undefined, []);
+  return findUserCollection(name) ?? w.collectionStore.NewUnsavedCollection(name, undefined, []);
 }
 
 const overview = (id: number) => w.appStore.GetAppOverviewByAppID(id);
