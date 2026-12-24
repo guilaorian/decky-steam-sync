@@ -6,7 +6,8 @@ function collection(name: string) {
   return findUserCollection(name) ?? w.collectionStore.NewUnsavedCollection(name, undefined, []);
 }
 
-const overview = (id: number) => w.appStore.GetAppOverviewByAppID(id);
+/** Overviews for ids Steam knows; brand-new shortcuts may not be registered yet (null breaks AddApps). */
+const overviews = (ids: number[]) => ids.map((i) => w.appStore.GetAppOverviewByAppID(i)).filter(Boolean);
 
 /** Make `name` hold exactly the wanted ids among the ids we manage; never touch others. */
 export async function setMembers(name: string, wanted: number[], managed: number[]) {
@@ -14,7 +15,8 @@ export async function setMembers(name: string, wanted: number[], managed: number
   const have = new Set<number>(c.allApps.map((a: any) => a.appid));
   const add = wanted.filter((i) => !have.has(i));
   const drop = managed.filter((i) => have.has(i) && !wanted.includes(i));
-  if (add.length) c.AsDragDropCollection().AddApps(add.map(overview));
-  if (drop.length) c.AsDragDropCollection().RemoveApps(drop.map(overview));
+  const [adds, drops] = [overviews(add), overviews(drop)];
+  if (adds.length) c.AsDragDropCollection().AddApps(adds);
+  if (drops.length) c.AsDragDropCollection().RemoveApps(drops);
   await c.Save();
 }
