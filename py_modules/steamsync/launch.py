@@ -6,6 +6,7 @@ import decky
 SCRIPT = os.path.join(decky.DECKY_PLUGIN_DIR, "py_modules", "steamsync", "heroic-open.sh")
 
 
-def launch(flatpak, runner, app):
+def launch(flatpak, runner, app, base=None):
     url = f"heroic://launch?appName={app}&runner={runner}"
-    return "/bin/sh", f'"{SCRIPT}" {"flatpak" if flatpak else "native"} "{url}"'
+    extra = f' "{base}"' if base else ""
+    return "/bin/sh", f'"{SCRIPT}" {"flatpak" if flatpak else "native"} "{url}"{extra}'
