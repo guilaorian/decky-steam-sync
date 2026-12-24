@@ -9,20 +9,20 @@ def _rows(cfg, file, key):
     return data.get(key, []) if isinstance(data, dict) else data
 
 
-def _game(store, runner, flat, have, g):
+def _game(store, runner, flat, have, g, base):
     app = g.get("app_name") or g.get("appName")
     if not app or g.get("is_dlc"):
         return None
-    exe, opts = launch(flat, runner, app)
+    exe, opts = launch(flat, runner, app, base)
     return {"key": f"{store}:{app}", "store": store, "title": g.get("title"),
             "exe": exe, "opts": opts, "installed": app in have, "art": g.get("art_square")}
 
 
-def games(home, enabled):
-    cfg, flat = config_dir(home)
+def games(home, enabled, base=None):
+    cfg, flat = config_dir(home, base)
     out = []
     for store, runner, file, key in RUNNERS if cfg else []:
         if enabled.get(store):
             have = installed(cfg, runner)
-            out += [_game(store, runner, flat, have, g) for g in _rows(cfg, file, key)]
+            out += [_game(store, runner, flat, have, g, base) for g in _rows(cfg, file, key)]
     return [g for g in out if g]

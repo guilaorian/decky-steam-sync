@@ -1,9 +1,14 @@
 import { callable } from "@decky/api";
 import { Game, Settings } from "./types";
+import { who } from "./who";
 
-export const getSettings = callable<[], Settings>("get_settings");
-export const setSettings = callable<[patch: Partial<Settings>], Settings>("set_settings");
-export const getGames = callable<[], Game[]>("get_games");
+// Settings and games are per Steam account (each has its own shortcuts and may have its own Heroic).
+const rawGet = callable<[account: number | null], Settings>("get_settings");
+const rawSet = callable<[patch: Partial<Settings>, account: number | null], Settings>("set_settings");
+const rawGames = callable<[account: number | null], Game[]>("get_games");
+export const getSettings = () => rawGet(who());
+export const setSettings = (patch: Partial<Settings>) => rawSet(patch, who());
+export const getGames = () => rawGames(who());
 export const getArt = callable<[url: string], string | null>("get_art");
 export const heroicShortcuts = callable<[account: number], [number, string, string][]>("heroic_shortcuts");
 export const managedShortcuts = callable<[account: number], [number, string, string][]>("managed_shortcuts");

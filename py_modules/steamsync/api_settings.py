@@ -1,22 +1,22 @@
 """Backend calls for settings and the game list."""
 import decky
 
-from . import heroic_games, plugins, prefix_games, prefixes, store
+from . import heroic_games, peruser, plugins, prefix_games, prefixes, store
 from .wine import has_umu
 
 
 class SettingsApi:
-    async def get_settings(self):
-        return {**store.load(), "prefixes": prefixes.detect(decky.DECKY_USER_HOME), "umu": has_umu(),
-                "art_plugin": plugins.steamgriddb(), "tabmaster": plugins.tabmaster(),
+    async def get_settings(self, account=None):
+        return {**peruser.view(store.load(), account), "prefixes": prefixes.detect(decky.DECKY_USER_HOME),
+                "umu": has_umu(), "art_plugin": plugins.steamgriddb(), "tabmaster": plugins.tabmaster(),
                 "version": decky.DECKY_PLUGIN_VERSION}
 
-    async def set_settings(self, patch):
-        cfg = {**store.load(), **patch}
+    async def set_settings(self, patch, account=None):
+        cfg = peruser.write(store.load(), patch, account)
         store.save(cfg)
-        return cfg
+        return peruser.view(cfg, account)
 
-    async def get_games(self):
+    async def get_games(self, account=None):
         cfg, home = store.load(), decky.DECKY_USER_HOME
-        found = prefixes.detect(home)
-        return heroic_games.games(home, cfg["enabled"]) + prefix_games.games(cfg, cfg["enabled"], found)
+        found, base = prefixes.detect(home), cfg.get("heroic_config", {}).get(str(account))
+        return heroic_games.games(home, cfg["enabled"], base) + prefix_games.games(cfg, cfg["enabled"], found)
