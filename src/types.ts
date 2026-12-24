@@ -8,4 +8,5 @@ export type Settings = {
   ubisoft: Entry[]; created: Record<string, number>; last_sync: number; version: string; synced_version: string; onboarded?: boolean; last_error?: string; last_error_at?: number;
   counts?: Record<string, number>; prefixes: string[]; umu: boolean; art_plugin: boolean;
   skip: string[]; badges: boolean; arted?: string[]; sgdb_key?: string; tabmaster?: boolean;
+  accounts?: number[];
 };
