@@ -1,3 +1,4 @@
+import { findUserCollection } from "./userCols";
 import { findSP } from "@decky/ui";
 
 // Kept on window so a reloaded plugin can stop the watcher of the copy it replaces.
@@ -7,7 +8,7 @@ const LIST = "Not Installed";
 const openApp = () => Number(/^\/library\/app\/(\d+)/.exec(
   g.SteamUIStore?.WindowStore?.GamepadUIMainWindowInstance?.m_history?.location?.pathname ?? "")?.[1]);
 const notInstalled = (id: number) =>
-  !!g.collectionStore?.userCollections.find((c: any) => c.displayName === LIST)?.apps.has(id);
+  !!findUserCollection(LIST)?.apps.has(id);
 
 /** On a game page, say "Install" instead of "Play" for games still to be installed. */
 function relabel(doc: Document) {
