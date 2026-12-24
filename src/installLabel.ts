@@ -8,7 +8,7 @@ const LIST = "Not Installed";
 const openApp = () => Number(/^\/library\/app\/(\d+)/.exec(
   g.SteamUIStore?.WindowStore?.GamepadUIMainWindowInstance?.m_history?.location?.pathname ?? "")?.[1]);
 const notInstalled = (id: number) =>
-  !!findUserCollection(LIST)?.apps.has(id);
+  !!g.collectionStore && !!findUserCollection(LIST)?.apps.has(id);
 
 /** On a game page, say "Install" instead of "Play" for games still to be installed. */
 function relabel(doc: Document) {
