@@ -4,7 +4,8 @@ import subprocess
 import sys
 import urllib.parse
 
-from .heroic import config_dir, installed
+from .heroic import config_dir
+from .heroic_installed import installed
 from .heroic_drive import FLATPAK, install
 
 
