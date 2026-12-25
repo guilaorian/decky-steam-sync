@@ -24,6 +24,11 @@ class PerUser(unittest.TestCase):
         cfg = peruser.write({**BASE, "enabled": {"EA": True}}, {"enabled": {"EA": False}}, 2)
         self.assertEqual((peruser.view(cfg, 1)["enabled"], peruser.view(cfg, 2)["enabled"]), ({"EA": True}, {"EA": False}))
 
+    def test_sync_state_per_account(self):
+        cfg = peruser.write({**BASE, "last_sync": 5, "synced_version": "1"}, {"last_sync": 9}, 2)
+        self.assertEqual((peruser.view(cfg, 1)["last_sync"], peruser.view(cfg, 2)["last_sync"]), (5, 9))
+        self.assertEqual(peruser.view(cfg, 2)["synced_version"], "")
+
     def test_no_account_is_plain_merge(self):
         self.assertEqual(peruser.write(BASE, {"badges": False}, None)["badges"], False)
 
