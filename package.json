@@ -1,12 +1,12 @@
 {
   "name": "decky-steam-sync",
-  "version": "0.7.21",
+  "version": "0.7.22",
   "description": "Decky plugin: put every game you own but haven't installed into Steam",
   "type": "module",
   "scripts": {
     "build": "rollup -c",
     "watch": "rollup -c -w",
-    "test": "python3 -m unittest discover -s tests",
+    "test": "python3 -m unittest discover -s tests && node --experimental-strip-types --test tests/moonlight.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "repository": {
