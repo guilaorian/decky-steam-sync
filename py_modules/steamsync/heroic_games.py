@@ -1,5 +1,6 @@
 """Turn Heroic's cached libraries into the plugin's game list."""
-from .heroic import RUNNERS, config_dir, installed
+from .heroic import RUNNERS, config_dir
+from .heroic_installed import installed
 from .launch import launch
 from .jsonfile import read
 

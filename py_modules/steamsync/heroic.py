@@ -1,8 +1,6 @@
 """Heroic (native or Flatpak): config dir and installed games."""
 import os
 
-from .jsonfile import read
-
 FLATPAK = "com.heroicgameslauncher.hgl"
 RUNNERS = [("Epic", "legendary", "legendary_library.json", "library"),
            ("GOG", "gog", "gog_library.json", "games"),
@@ -18,13 +16,3 @@ def config_dir(home, base=None):
         if os.path.isdir(os.path.join(home, p)):
             return os.path.join(home, p), p.startswith(".var")
     return None, False
-
-
-def installed(cfg, runner):
-    if runner == "legendary":
-        return set(read(f"{cfg}/legendaryConfig/legendary/installed.json", {}))
-    if runner == "gog":
-        data = read(f"{cfg}/gog_store/installed.json", {})
-        return {g.get("appName") for g in data.get("installed", [])}
-    return {g.get("id") for g in read(f"{cfg}/nile_config/nile/installed.json", [])}
-

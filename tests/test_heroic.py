@@ -10,7 +10,8 @@ class Heroic(unittest.TestCase):
         h = tempfile.mkdtemp()
         put(f"{h}/.config/heroic/store_cache/legendary_library.json",
             {"library": [{"app_name": "a1", "title": "A"}, {"app_name": "a2", "title": "B"}]})
-        put(f"{h}/.config/heroic/legendaryConfig/legendary/installed.json", {"a2": {}})
+        put(f"{h}/.config/heroic/legendaryConfig/legendary/installed.json",
+            {"a2": {"install_path": h}})
         g = heroic_games.games(h, {"Epic": True})
         self.assertEqual([x["installed"] for x in g], [False, True])
         self.assertIn("runner=legendary", g[0]["opts"])
