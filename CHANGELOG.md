@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.25
+- "Sync now" on a switched-off Steam account no longer shows up later as a failed sync.
+
 ## 0.7.24
 - No more empty collections ("Apps", a store you own nothing on, and so on).
 
