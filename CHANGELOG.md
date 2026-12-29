@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.26
+- A switched-off Steam account no longer shows an old "Last sync failed" message.
+
 ## 0.7.25
 - "Sync now" on a switched-off Steam account no longer shows up later as a failed sync.
 
