@@ -17,5 +17,5 @@ export function useActions(cfg: Settings | undefined, setCfg: (c: Settings) => v
   const dry = () => previewSync()
     .then((r) => setStatus(`Dry run: add ${r.create.join(", ") || "nothing"}; remove ${r.remove.join(", ") || "nothing"}`))
     .catch((e) => setStatus(msg(e)));
-  return { status, run, dry };
+  return { status, run, dry, clear: () => setStatus("") };
 }

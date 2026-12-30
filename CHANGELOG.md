@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.27
+- Flipping "Sync this Steam account" clears the old status line, such as "Sync failed".
+
 ## 0.7.26
 - A switched-off Steam account no longer shows an old "Last sync failed" message.
 
