@@ -1,7 +1,11 @@
 name: Release
+# Every push to main whose package.json version has no release yet gets one, so Decky's updater sees every fix.
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths: ["package.json"]
+  workflow_dispatch:
+concurrency: release
 permissions:
   contents: write
 jobs:
@@ -9,19 +13,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - id: v
+        run: |
+          v="v$(node -p "require('./package.json').version")"
+          echo "tag=$v" >> "$GITHUB_OUTPUT"
+          gh release view "$v" >/dev/null 2>&1 && echo "exists=1" >> "$GITHUB_OUTPUT" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: steps.v.outputs.exists != '1'
+        uses: pnpm/action-setup@v4
         with:
           version: 9
-      - uses: actions/setup-node@v4
+      - if: steps.v.outputs.exists != '1'
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile && pnpm build
-      - name: Package
+      - if: steps.v.outputs.exists != '1'
+        run: pnpm install --frozen-lockfile && pnpm build
+      - if: steps.v.outputs.exists != '1'
+        name: Package
         run: |
           mkdir -p "out/Steam Sync"
           cp -r dist py_modules main.py plugin.json package.json LICENSE README.md "out/Steam Sync/"
           (cd out && zip -r ../Steam-Sync.zip "Steam Sync")
-      - run: gh release create "$GITHUB_REF_NAME" Steam-Sync.zip --title "$GITHUB_REF_NAME" --notes "Steam Sync for Decky, install from URL."
+      - if: steps.v.outputs.exists != '1'
+        run: gh release create "${{ steps.v.outputs.tag }}" Steam-Sync.zip --title "${{ steps.v.outputs.tag }}" --target "$GITHUB_SHA" --notes "Steam Sync for Decky, install from URL."
         env:
           GH_TOKEN: ${{ github.token }}
