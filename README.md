@@ -12,7 +12,7 @@ Decky plugin that puts every game you own but haven't installed into Steam, so p
 
 Shortcuts land in per-store collections (Epic, GOG, Amazon, Ubisoft, EA, Battle.net) plus "Heroic" and "Heroic Installed"; a collection is only made once there is something to put in it. Pressing Play on a Heroic game you haven't installed opens Heroic on that game's install dialog (Heroic runs with a local-only devtools port while it's open). Only shortcuts the plugin made are ever changed or removed. Each one gets a cover, hero, logo, wide cover and icon from the Steam store page of the game with the same name (no account or key needed), or the store's own cover when Steam doesn't sell it. Ubisoft games are read from the client's cache when possible; add any missing one by hand.
 
-Build: `pnpm install && pnpm build`. Test: `pnpm test`. Tag `vX.Y.Z` to publish a release.
+Build: `pnpm install && pnpm build`. Test: `pnpm test`. Bumping `version` in package.json on main publishes a release automatically.
 
 ## What it skips (v0.2)
 
