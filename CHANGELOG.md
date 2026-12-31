@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.28
+- Switching "Sync this Steam account" off during a sync now stays off when the sync finishes.
+
 ## 0.7.27
 - Flipping "Sync this Steam account" clears the old status line, such as "Sync failed".
 
