@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.29
+- Steam Sync now updates itself from GitHub releases, even when the panel is broken.
+
 ## 0.7.28
 - Switching "Sync this Steam account" off during a sync now stays off when the sync finishes.
 
