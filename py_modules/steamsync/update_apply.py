@@ -17,14 +17,14 @@ def fetch(url):
 
 
 def install(staged):
-    """Copy staged over the plugin folder. Falsy, with nothing touched, when it does not import."""
+    """Copy staged over the plugin folder. Raises, with nothing touched, when it does not import."""
     ok, err = update_health.healthy(staged)
     if not ok:
-        return decky.logger.error(f"Steam Sync update: main.py failed to import, not installing: {err}")
+        why = (err.strip().splitlines() or ["no error output"])[-1]
+        raise RuntimeError(f"the new version does not import: {why}")
     update_install.backup(decky.DECKY_PLUGIN_DIR, BACKUP)
     try:
         update_install.copy_over(staged, decky.DECKY_PLUGIN_DIR)
     except OSError:
         update_install.copy_over(BACKUP, decky.DECKY_PLUGIN_DIR)
         raise
-    return True
