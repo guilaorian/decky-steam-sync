@@ -8,7 +8,8 @@ STORES = ["Epic", "GOG", "Amazon", "Ubisoft", "EA", "Battle.net"]
 DEFAULTS = {"enabled": {s: True for s in STORES}, "prefix": "",
             "ea": [], "bnet": [], "ubisoft": [], "created": {}, "last_sync": 0,
             "skip": [], "badges": True, "arted": [], "sgdb_key": "", "synced_version": "",
-            "onboarded": False}
+            "onboarded": False,
+            "busy_since": 0, "last_update_check": 0, "updated_to": ""}
 
 
 def _path():
@@ -21,6 +22,10 @@ def load():
             return {**json.loads(json.dumps(DEFAULTS)), **json.load(f)}
     except (OSError, ValueError):
         return json.loads(json.dumps(DEFAULTS))
+
+
+def update(**fields):
+    save({**load(), **fields})
 
 
 def save(data):

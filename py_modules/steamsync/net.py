@@ -14,4 +14,6 @@ def _ctx():
 def get(url, timeout=10, headers=None):
     req = urllib.request.Request(url, headers={"User-Agent": "decky-steam-sync", **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout, context=_ctx()) as r:
+        if not r.geturl().startswith("https://"):
+            raise OSError("redirected away from HTTPS")
         return r.read()
