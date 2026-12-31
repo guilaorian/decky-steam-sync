@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.30
+- The panel shows the installed version and how the last update check went.
+
 ## 0.7.29
 - Steam Sync now updates itself from GitHub releases, even when the panel is broken.
 

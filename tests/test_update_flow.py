@@ -18,6 +18,12 @@ class Check(unittest.TestCase):
             asyncio.run(updater.check_once())
         return install.called
 
+    def test_records_why_it_failed(self):
+        with mock.patch.object(updater.store, "update") as update, \
+                mock.patch.object(updater.update_release, "latest", side_effect=OSError("offline")):
+            asyncio.run(updater.check_once())
+        update.assert_called_with(update_result="Failed: offline")
+
     def test_installs_newer_release(self):
         self.assertTrue(self.run_check("v9.0.0", False))
 

@@ -9,7 +9,7 @@ DEFAULTS = {"enabled": {s: True for s in STORES}, "prefix": "",
             "ea": [], "bnet": [], "ubisoft": [], "created": {}, "last_sync": 0,
             "skip": [], "badges": True, "arted": [], "sgdb_key": "", "synced_version": "",
             "onboarded": False,
-            "busy_since": 0, "last_update_check": 0, "updated_to": ""}
+            "busy_since": 0, "last_update_check": 0, "updated_to": "", "update_result": ""}
 
 
 def _path():

@@ -19,7 +19,8 @@ class Install(Dirs):
         with open(os.path.join(self.new, "main.py"), "w") as f:
             f.write("raise ImportError('boom')\n")
         with mock.patch.object(update_apply.decky, "DECKY_PLUGIN_DIR", self.plugin):
-            self.assertFalse(update_apply.install(self.new))
+            with self.assertRaisesRegex(RuntimeError, "does not import: ImportError: boom"):
+                update_apply.install(self.new)
         self.assertEqual(read(os.path.join(self.plugin, "main.py")), '"old"')
 
     def test_this_plugin_passes_its_own_check(self):
