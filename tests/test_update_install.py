@@ -8,10 +8,12 @@ from update_dirs import Dirs, read
 
 
 class Install(Dirs):
-    def test_copies_every_file_over(self):
+    def test_copies_in_place_when_folder_is_read_only(self):
+        os.chmod(self.plugin, 0o555)
+        self.addCleanup(os.chmod, self.plugin, 0o755)
         update_install.copy_over(self.new, self.plugin)
         self.assertEqual(read(os.path.join(self.plugin, "dist/index.js")), '"new"')
-        self.assertEqual(read(os.path.join(self.plugin, "plugin.json")), '"new"')
+        self.assertEqual(read(os.path.join(self.plugin, "plugin.json")), '"old"')
 
     def test_broken_release_is_not_installed(self):
         with open(os.path.join(self.new, "main.py"), "w") as f:
