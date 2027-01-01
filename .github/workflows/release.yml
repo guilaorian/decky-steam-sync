@@ -30,7 +30,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - if: steps.v.outputs.exists != '1'
-        run: pnpm install --frozen-lockfile && pnpm build
+        run: pnpm install --frozen-lockfile && pnpm typecheck && pnpm test && pnpm build
       - if: steps.v.outputs.exists != '1'
         name: Package
         run: |
