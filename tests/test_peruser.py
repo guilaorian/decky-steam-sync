@@ -14,6 +14,18 @@ class PerUser(unittest.TestCase):
         v = peruser.view(BASE, 2)
         self.assertEqual((v["created"], v["arted"]), ({}, []))
 
+    def test_other_account_starts_empty_after_first_is_switched_off(self):
+        cfg = peruser.write(BASE, {"accounts": []}, 1)
+        self.assertEqual(peruser.view(cfg, 2)["created"], {})
+        self.assertEqual(peruser.view(cfg, 1)["created"], {"Epic:a": 10})
+
+    def test_very_first_account_gets_shared_lists(self):
+        self.assertEqual(peruser.view({"created": {"Epic:a": 10}}, 1)["created"], {"Epic:a": 10})
+
+    def test_shared_lists_stay_until_an_account_is_chosen(self):
+        cfg = peruser.write({"created": {"Epic:a": 10}}, {"last_error": "x"}, 2)
+        self.assertEqual(peruser.view(cfg, 1)["created"], {"Epic:a": 10})
+
     def test_write_keeps_accounts_apart(self):
         cfg = peruser.write(BASE, {"created": {"Epic:b": 20}, "badges": False}, 2)
         self.assertEqual(peruser.view(cfg, 2)["created"], {"Epic:b": 20})

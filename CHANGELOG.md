@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.31
+- A second Steam account no longer starts with the first account's games and artwork list when the first one is switched off.
+
 ## 0.7.30
 - The panel shows the installed version and how the last update check went.
 
