@@ -4,9 +4,15 @@ BLANK = {"created": {}, "arted": [], "last_sync": 0, "synced_version": "", "coun
 PER = ("enabled", *BLANK)
 
 
+def _is_first(cfg, account):
+    """Whether the shared lists are this account's; with every account switched off, only if none has its own lists yet."""
+    accounts = cfg.get("accounts")
+    return accounts[0] == account if accounts else accounts is None or not cfg.get("per_account")
+
+
 def _base(cfg, account):
     """What an account starts from: the shared lists for the first one, blank ones for the rest."""
-    if (cfg.get("accounts") or [account])[0] == account:
+    if _is_first(cfg, account):
         return {k: cfg[k] for k in PER if k in cfg}
     return {**BLANK, "enabled": cfg.get("enabled")}
 
